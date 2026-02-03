@@ -59,7 +59,7 @@ body, h1, h2, h3, h4, h5, h6 {
 }
 .user-login__content img {
   width: auto;
-  height: 36px;
+  height: 48px;
   margin-bottom: 24px;
 }
 .user-login__content h1 {
@@ -3753,7 +3753,7 @@ a:hover, a:focus {
 }
 .page-header.navbar .page-logo .logo-default {
   width: auto;
-  height: 32px;
+  height: 36px;
   margin-top: 18px;
   margin-left: 0;
 }
