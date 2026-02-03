@@ -1,0 +1,91 @@
+<div id="div_source" style="display:none;">
+    <div class="row">
+        <div class="col-md-12">
+            <h4 class="wizard-infotext text-left text-light-gray">Integrations are apps and databases that you can
+                use to send
+                data through your pipeline. Select your first integration below to get started. If
+                you don't
+                have this information, you can skip this step for now.</h4>
+                <hr />
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-12">
+            <button type="button" id="selectall-brand-card" class="btn btn-circle green btn-outline"
+                    onclick="select_all(this);">Select All
+            </button>
+        </div>
+    </div>
+    <div id="general_tile">
+        <div id="brandcard-container" class="clearfix">
+        </div>
+    </div>
+    <div id="consistency_portlet" class="portlet light portlet-tabs" style="display:none">
+        <div class="portlet-title tabbable-line">
+            <ul class="nav nav-tabs">
+                <li class="active">
+                    <a id="portlet_tab1_click1" href="#portlet_tab1" data-toggle="tab"> Choose your
+                        1st Sources </a>
+                </li>
+                <li>
+                    <a id="portlet_tab1_click2" href="#portlet_tab2" data-toggle="tab"> Choose your
+                        2nd Sources </a>
+                </li>
+                <li>
+                    <a id='portlet_tab1_click3' href="#portlet_tab3" data-toggle="tab"> Sources
+                        Comparator </a>
+                </li>
+            </ul>
+        </div>
+        <div class="portlet-body">
+            <div class="tab-content">
+                <div class="tab-pane" id="portlet_tab1">
+                    <div id="brandcard-container_1" class="clearfix">
+                    </div>
+                </div>
+                <div class="tab-pane" id="portlet_tab2">
+                    <div id="brandcard-container_2" class="clearfix">
+                    </div>
+                </div>
+                <div class="tab-pane active" id="portlet_tab3">
+                    <div class="sources-comparator">
+
+                        <div class="div-table">
+                            <div class="div-table-heading">
+                                <div class="div-table-cell" style="width: 225px">1st Sources</div>
+                                <div style="width: 50px" class="div-table-cell"> Vs</div>
+                                <div class="div-table-cell" style="width: 225px">2nd Sources</div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="er_portlet" class="portlet light portlet-tabs" style="display:none">
+        <div class="portlet-title tabbable-line">
+            <ul class="nav nav-tabs">
+              <li class="active">
+                <a id ="portlet_er_tab1_click1" href="#portlet_er_tab1" data-toggle="tab"> Choose your 1st Sources </a>
+              </li>
+              <li>
+                <a id="portlet_er_tab1_click2" href="#portlet_er_tab2" data-toggle="tab"> Choose your 2nd Sources </a>
+              </li>
+
+            </ul>
+        </div>
+        <div class="portlet-body">
+            <div class="tab-content">
+                <div class="tab-pane" id="portlet_er_tab1">
+                    <div id="brandcard-container_er1" class="clearfix">
+                    </div>
+                </div>
+                <div class="tab-pane" id="portlet_er_tab2">
+                    <div id="brandcard-container_er2" class="clearfix">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

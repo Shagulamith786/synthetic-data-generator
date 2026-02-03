@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<!--[if IE 8]>
+<html lang="en" class="ie8 no-js"> <![endif]-->
+<!--[if IE 9]>
+<html lang="en" class="ie9 no-js"> <![endif]-->
+<!--[if !IE]><!-->
+<html lang="en">
+<!--<![endif]-->
+<!-- BEGIN HEAD -->
+
+<head>
+    <meta charset="utf-8"/>
+    <title>A3-Framework</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta content="width=device-width, initial-scale=1" name="viewport"/>
+    <meta content="A3-Framework" name="description"/>
+    <meta content="" name="author"/>
+
+    <!-- BEGIN: Global mandatory styles -->
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans:400,300,600,700&subset=all"
+          rel="stylesheet" type="text/css"/>
+    <link href="../static/assets/global/plugins/font-awesome/css/font-awesome.min.css"
+          rel="stylesheet" type="text/css"/>
+    <link href="../static/assets/global/plugins/simple-line-icons/simple-line-icons.min.css"
+          rel="stylesheet" type="text/css"/>
+    <link href="../static/assets/global/plugins/bootstrap/css/bootstrap.min.css" rel="stylesheet"
+          type="text/css"/>
+    <link href="../static/assets/global/plugins/bootstrap-switch/css/bootstrap-switch.min.css"
+          rel="stylesheet" type="text/css"/>
+    <!-- END: Global mandatory styles -->
+
+    <!-- BEGIN: Theme global styles -->
+    <link href="../static/assets/global/css/components-rounded.min.css" rel="stylesheet"
+          id="style_components" type="text/css"/>
+    <link href="../static/assets/global/css/plugins.min.css" rel="stylesheet" type="text/css"/>
+    <!-- END: Theme global styles -->
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.10.15/css/jquery.dataTables.min.css">
+    <!-- BEGIN: Theme layout styles -->
+    <link href="../static/assets/layouts/css/layout.min.css" rel="stylesheet" type="text/css"/>
+    <link href="../static/assets/layouts/css/themes/blue.min.css" rel="stylesheet" type="text/css"
+          id="style_color"/>
+    <link href="../static/assets/layouts/css/custom.min.css" rel="stylesheet" type="text/css"/>
+    <link href="../static/google-icons/google-material-icons.css" rel="stylesheet" type="text/css">
+    <!-- <link href="../static/google-icons/google-material-symbols.css" rel="stylesheet" type="text/css"> -->
+    <link href="../static/google-icons/google-material-symbols-rounded.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lucide-static@0.518.0/font/lucide.css" />
+    <!-- END: Theme layout styles -->
+
+    <!-- BEGIN: Page level styles -->
+    <link href="../static/assets/pages/css/piperr-style.css" rel="stylesheet" type="text/css"/>
+    <link href="../static/assets/global/plugins/select2/css/select2.min.css" rel="stylesheet"
+          type="text/css"/>
+    <link href="../static/assets/global/plugins/select2/css/select2-bootstrap.min.css"
+          rel="stylesheet" type="text/css"/>
+
+    <!-- END: Page level styles -->
+
+    <link rel="shortcut icon" href="../static/assets/pages/img/favicon/favicon.ico" />
+</head>
+
+<body class="page-header-fixed page-sidebar-closed-hide-logo page-container-bg-solid page-sidebar-fixed">
+{% include 'pageheader.html' %}
+<!-- /.page-header -->
+<div class="clearfix"></div>
+<div class="page-container">
+    {% include 'pagesidebar.html' %}
+    <div class="page-content-wrapper">
+        <div class="page-content">
+            <h1 class="page-title">Create Annotations</h1>
+            <div class="row">
+                <div class="form-group col-md-6 col-sm-6">
+                    <label class="control-label">Select
+                        scope</label>
+                    <div class="input-group select2-bootstrap-prepend">
+                        <div class="input-group-btn">
+                            <button type="button" name="scope" class="btn btn-default dropdown-toggle"
+                                    data-toggle="dropdown"> Scope
+                                <span class="caret"></span>
+                            </button>
+                            <ul class="dropdown-menu">
+                                <li>
+                                    <a onclick="get_entity(this);">Entity</a>
+                                </li>
+                                <li>
+                                    <a onclick="get_attr(this);">Attribute</a>
+                                </li>
+                                <li>
+                                    <a onclick="get_annot(this);">Annotations</a>
+                                </li>
+
+                            </ul>
+                        </div>
+                        <input type="text" id="search_value" name="search_value"
+                               style="height:34px;width:100%;">
+
+                    </div>
+
+                </div>
+                <div class="form-group col-md-3 col-sm-3" style="top:25px;">
+                    <a href="javascript:getSearchData();" class="btn btn-success"><i
+                            class="fa fa-paper-plane"></i> Search</a>
+                </div>
+            </div>
+
+            <div class="row">
+
+                <table id="example" style="display:none;" class="stripe row-border order-column"
+                       width="80%" cellspacing="0">
+                    <thead>
+                    <tr>
+                        <th>Scope</th>
+                        <th>Asset</th>
+                        <th>Values</th>
+                        <th>Annoations</th>
+                        <th style="display:none;">id</th>
+
+                    </tr>
+                    </thead>
+                    <tbody id="table_rows">
+                    </tbody>
+                </table>
+
+            </div>
+            <!--<div class="row">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</div>-->
+            <div class="row" style="padding-top:50px;padding-right:35px;">
+                <div class="text-right mb-15">
+                    <a href="/pipeline" class="btn btn-success"><i class="fa fa-paper-plane"></i>
+                        Cancel</a>
+                    <a href="javascript:save_annotations();" class="btn btn-success"><i
+                            class="fa fa-paper-plane"></i> Submit</a>
+                </div>
+            </div>
+
+            <!-- /.apps-grid-card -->
+        </div>
+    </div>
+</div>
+<!-- /.page-container -->
+<div class="page-footer">
+    <div class="page-footer-inner"> 2018 &copy; Powered By
+        <a target="_blank" href="https://prayog.io/"><img class="poweredby-logo"
+                                                           src="../static/assets/pages/img/logo-saturam.png"
+                                                           alt="Saturam"></a>
+        <div class="scroll-to-top">
+            <i class="icon-arrow-up"></i>
+        </div>
+    </div>
+</div>
+<!-- /.page-footer -->
+
+<!--[if lt IE 9]>
+<script src="../static/assets/global/plugins/respond.min.js"></script>
+<script src="../static/assets/global/plugins/excanvas.min.js"></script>
+<script src="../static/assets/global/plugins/ie8.fix.min.js"></script>
+<![endif]-->
+<!-- BEGIN: Core plugins -->
+<script src="../static/assets/global/plugins/jquery.min.js" type="text/javascript"></script>
+<script src="../static/assets/global/plugins/bootstrap/js/bootstrap.min.js"
+        type="text/javascript"></script>
+<script src="../static/assets/global/plugins/js.cookie.min.js" type="text/javascript"></script>
+<script src="../static/assets/global/plugins/jquery-slimscroll/jquery.slimscroll.min.js"
+        type="text/javascript"></script>
+<script src="../static/assets/global/plugins/jquery.blockui.min.js" type="text/javascript"></script>
+<script src="../static/assets/global/plugins/bootstrap-switch/js/bootstrap-switch.min.js"
+        type="text/javascript"></script>
+<!-- END: Core plugins -->
+
+<!-- BEGIN: Theme global scripts -->
+<script src="../static/assets/global/scripts/app.min.js" type="text/javascript"></script>
+<script src="https://cdn.datatables.net/1.10.15/js/jquery.dataTables.min.js"></script>
+<!-- END: Theme global scripts -->
+
+<!-- BEGIN: Theme layout scripts -->
+<script src="../static/assets/layouts/scripts/layout.min.js" type="text/javascript"></script>
+<script src="../static/assets/layouts/scripts/demo.min.js" type="text/javascript"></script>
+<!-- End: Theme layout scripts -->
+<script src="../static/assets/global/plugins/select2/js/select2.full.min.js"
+        type="text/javascript"></script>
+
+<!-- BEGIN: Custom scripts -->
+<script src="../static/js/sidebar_highlighter.js" type="text/javascript"></script>
+<script src="../static/js/saturamCreateAnnotations_loader.js" type="text/javascript"></script>
+<!-- End: Custom scripts -->
+
+
+</body>
+
+</html>

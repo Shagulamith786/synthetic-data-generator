@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<!--[if IE 8]> <html lang="en" class="ie8 no-js"> <![endif]-->
+<!--[if IE 9]> <html lang="en" class="ie9 no-js"> <![endif]-->
+<!--[if !IE]><!-->
+<html lang="en">
+<!--<![endif]-->
+<!-- BEGIN HEAD -->
+
+<head>
+    <meta charset="utf-8" />
+    <title>A3 - Framework</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <meta content="DE - Framework" name="description" />
+    <meta content="" name="author" />
+
+    <!-- BEGIN: Global mandatory styles -->
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans:400,300,600,700&subset=all" rel="stylesheet"
+        type="text/css" />
+    <link href="../static/assets/global/plugins/font-awesome/css/font-awesome.min.css" rel="stylesheet"
+        type="text/css" />
+    <link href="../static/assets/global/plugins/simple-line-icons/simple-line-icons.min.css" rel="stylesheet"
+        type="text/css" />
+    <link href="../static/assets/global/plugins/bootstrap/css/bootstrap.min.css" rel="stylesheet" type="text/css" />
+    <link href="../static/assets/global/plugins/bootstrap-switch/css/bootstrap-switch.min.css" rel="stylesheet"
+        type="text/css" />
+    <!-- END: Global mandatory styles -->
+
+    <!-- BEGIN: Theme global styles -->
+    <link href="../static/assets/global/css/components-rounded.min.css" rel="stylesheet" id="style_components"
+        type="text/css" />
+    <link href="../static/assets/global/css/plugins.min.css" rel="stylesheet" type="text/css" />
+    <link href="../static/google-icons/google-material-icons.css" rel="stylesheet" type="text/css">
+    <!-- <link href="../static/google-icons/google-material-symbols.css" rel="stylesheet" type="text/css"> -->
+    <link href="../static/google-icons/google-material-symbols-rounded.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lucide-static@0.518.0/font/lucide.css" />
+    <link href="../static/assets/global/plugins/dateRangePicker/dateRangePicker.css" rel="stylesheet" type="text/css" />
+    <link href="../static/assets/global/plugins/toastr/toastr.min.css" rel="stylesheet" type="text/css" />
+    <!-- END: Theme global styles -->
+
+    <!-- BEGIN: Theme layout styles -->
+    <link href="../static/assets/layouts/css/layout.min.css" rel="stylesheet" type="text/css" />
+    <link href="../static/assets/layouts/css/themes/blue.min.css" rel="stylesheet" type="text/css" id="style_color" />
+    <link href="../static/assets/layouts/css/custom.min.css" rel="stylesheet" type="text/css" />
+    <!-- END: Theme layout styles -->
+
+    <!-- BEGIN: Page level styles -->
+    <link rel="stylesheet" href="../static/assets/global/plugins/tooltipster/tooltipster.css" />
+    <link rel="stylesheet" href="../static/assets/global/plugins/datatables/datatables.min.css" />
+    <link href="../static/assets/global/plugins/select-2/select-2.min.css" rel="stylesheet" />
+    <link href="../static/assets/pages/css/piperr-style.css" rel="stylesheet" type="text/css" />
+    <!-- END: Page level styles -->
+
+    <link rel="shortcut icon" href="../static/assets/pages/img/favicon/favicon.ico" />
+    <style>
+        .error-msg {
+            color: red;
+            margin-top: 4px;
+        }
+        .is-invalid {
+            border-color: red !important;
+        }
+        #responseMsg{
+            color: red;
+            margin-top: 4px;
+        }
+
+        .custom-tooltip-container {
+            position: relative;
+            display: inline-block;
+            cursor: pointer;
+        }
+
+        .custom-tooltip-content {
+            display: none;
+            position: absolute;
+            top: 110%;
+            left: 0;
+            background-color: #fff;
+            border: 1px solid #ccc;
+            padding: 8px 12px;
+            border-radius: 6px;
+            box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.15);
+            z-index: 100;
+            white-space: nowrap;
+        }
+
+        .custom-tooltip-container:hover .custom-tooltip-content {
+            display: block;
+        }
+
+        /* .user-initials {
+            width: 32px;
+            height: 32px;
+            background-color: #ccc;
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 14px;
+        } */
+
+    </style>
+</head>
+
+<body class="page-header-fixed page-sidebar-closed-hide-logo page-container-bg-solid page-sidebar-fixed page-bg-white">
+    {% include 'pageheader.html' %}
+    <div class="clearfix"> </div>
+    <div class="page-container">
+        {% include 'pagesidebar.html' %}
+        <div class="page-content-wrapper">
+            <div class="page-content">
+                <div class="page-title-section">
+                    <div class="page-title-section__left">
+                        <h1 class="page-title">Dynamic API Generator</h1>
+                        <p class="page-desc">Create and manage custom API endpoints</p>
+                    </div>
+                    <div class="page-title-section__right">
+                        <button id="create_endpoint" class="btn btn-primary">
+                            <span class="d-flex align-items-center">
+                                <span class="lucide-icon icon-plus btn-icon-primary-light mr-5"></span>
+                                Create Endpoint
+                            </span>
+                            <span class="spinner-loader visibility-hidden">
+                                <span
+                                    class="spinner-border spinner-border-sm"></span><!-- Add class "spinner-border--dark" for dark spinner and remove "spinner-border-sm" for large size spinner -->
+                            </span>
+                        </button>
+                    </div>
+                </div>
+                <div class="tabbable-line">
+                    <ul class="nav nav-tabs mlr-0 mb-24">
+                        <li class="active">
+                            <a class="d-flex align-items-center" href="#my_endpoints" data-toggle="tab" id="myEndpointsTab">
+                                <span class="lucide-icon icon-database"></span> My Endpoints
+                            </a>
+                        </li>
+                        <li>
+                            <a class="d-flex align-items-center" href="#shared_endpoints" data-toggle="tab" id="sharedEndpointsTab">
+                                <span class="lucide-icon icon-database-zap"></span> Shared Endpoints
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                <div id="my_endpoints" style="display: block;">
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div class="dataTable-header mb-16">
+                                <div class="dataTable-filters-group d-flex">
+                                    <input type="text" id="config-demo" class="form-control daterange-picker">
+                                </div>
+                                <div class="dataTable-controls">
+
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-12">
+                            <table id="endpointTable" class="table endpointTable hide">
+                                <thead>
+                                    <tr>
+                                        <th>Endpoint Name</th>
+                                        <th><span>Created Date</span></th>
+                                        <th>Creator Name</th>
+                                        <th>Additional Users</th>
+                                        <th>Sql Query</th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+                                <tbody id="endpointTableBody">
+                                    <tr>
+                                        <td><strong>t1_cash_booking_de_8b688d</strong></td>
+                                        <td>June 16, 2025</td>
+                                        <td>Ajay</td>
+                                        <td>
+                                            <div class="user-card__users mb-0">
+                                                <div class="user-card__users-count">10 users</div>
+                                                <div class="user-card__avatars">
+                                                    <div class="user-card__avatar user-card__avatar-img tooltip"
+                                                        title="Elena">
+                                                        <img src="../static/assets/pages/img/avatar1.jpg" alt="">
+                                                    </div>
+                                                    <div class="user-card__avatar user-card__avatar-img tooltip"
+                                                        title="Sarah">
+                                                        <img src="../static/assets/pages/img/avatar2.png" alt="">
+                                                    </div>
+                                                    <div class="user-card__avatar user-card__avatar-img tooltip"
+                                                        title="Stepneh">
+                                                        <img src="../static/assets/pages/img/avatar3.png" alt="">
+                                                    </div>
+                                                    <div class="user-card__avatar user-card__avatar-img tooltip"
+                                                        title="Louis">
+                                                        <img src="../static/assets/pages/img/avatar4.png" alt="">
+                                                    </div>
+                                                    <div class="user-card__avatar user-card__avatar-more tooltip"
+                                                        data-tooltip-content="#tooltip_content_1">+5</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td><button class="btn btn-sm btn-light" data-toggle="modal" data-target="#myModal">Show Query</button></td>
+                                        <td class="text-right">                             <!-- 6 -->
+                                            <div class="d-flex align-items-center">
+                                            <i class="btn-icon tooltip" data-toggle="modal" data-target="#update_group" title="Edit">
+                                                <span class="lucide-icon icon-pencil fs-14"></span>
+                                            </i>
+                                            <i class="btn-icon tooltip" data-toggle="modal" data-target="#modal-delete" title="Delete">
+                                                <span class="lucide-icon icon-trash-2 fs-14 text-error"></span>
+                                            </i>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>t1_cash_booking_de_8b688d</strong></td>
+                                        <td>June 01, 2025</td>
+                                        <td>Sasikumar</td>
+                                        <td>
+                                            <div class="user-card__users mb-0">
+                                                <div class="user-card__users-count">10 users</div>
+                                                <div class="user-card__avatars">
+                                                    <div class="user-card__avatar user-card__avatar-img tooltip"
+                                                        title="Elena">
+                                                        <img src="../static/assets/pages/img/avatar1.jpg" alt="">
+                                                    </div>
+                                                    <div class="user-card__avatar user-card__avatar-img tooltip"
+                                                        title="Sarah">
+                                                        <img src="../static/assets/pages/img/avatar2.png" alt="">
+                                                    </div>
+                                                    <div class="user-card__avatar user-card__avatar-img tooltip"
+                                                        title="Stepneh">
+                                                        <img src="../static/assets/pages/img/avatar3.png" alt="">
+                                                    </div>
+                                                    <div class="user-card__avatar user-card__avatar-img tooltip"
+                                                        title="Louis">
+                                                        <img src="../static/assets/pages/img/avatar4.png" alt="">
+                                                    </div>
+                                                    <div class="user-card__avatar user-card__avatar-more tooltip"
+                                                        data-tooltip-content="#tooltip_content_1">+5</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td><button class="btn btn-sm btn-light" data-toggle="modal" data-target="#myModal">Show Query</button></td>
+                                        <td class="text-right">                             <!-- 6 -->
+                                            <div class="d-flex align-items-center">
+                                            <i class="btn-icon tooltip" data-toggle="modal" data-target="#update_group" title="Edit">
+                                                <span class="lucide-icon icon-pencil fs-14"></span>
+                                            </i>
+                                            <i class="btn-icon tooltip" data-toggle="modal" data-target="#modal-delete" title="Delete">
+                                                <span class="lucide-icon icon-trash-2 fs-14 text-error"></span>
+                                            </i>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>t1_account_trans_8b688d</strong></td>
+                                        <td>June 01, 2025</td>
+                                        <td>Ajay</td>
+                                        <td>
+                                            <div class="user-card__users mb-0">
+                                                <div class="user-card__users-count">10 users</div>
+                                                <div class="user-card__avatars">
+                                                    <div class="user-card__avatar user-card__avatar-img tooltip"
+                                                        title="Elena">
+                                                        <img src="../static/assets/pages/img/avatar1.jpg" alt="">
+                                                    </div>
+                                                    <div class="user-card__avatar user-card__avatar-img tooltip"
+                                                        title="Sarah">
+                                                        <img src="../static/assets/pages/img/avatar2.png" alt="">
+                                                    </div>
+                                                    <div class="user-card__avatar user-card__avatar-img tooltip"
+                                                        title="Stepneh">
+                                                        <img src="../static/assets/pages/img/avatar3.png" alt="">
+                                                    </div>
+                                                    <div class="user-card__avatar user-card__avatar-img tooltip"
+                                                        title="Louis">
+                                                        <img src="../static/assets/pages/img/avatar4.png" alt="">
+                                                    </div>
+                                                    <div class="user-card__avatar user-card__avatar-more tooltip"
+                                                        data-tooltip-content="#tooltip_content_1">+5</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td><button class="btn btn-sm btn-light" data-toggle="modal" data-target="#myModal">Show Query</button></td>
+                                        <td class="text-right">                             <!-- 6 -->
+                                            <div class="d-flex align-items-center">
+                                            <i class="btn-icon tooltip" data-toggle="modal" data-target="#update_group" title="Edit">
+                                                <span class="lucide-icon icon-pencil fs-14"></span>
+                                            </i>
+                                            <i class="btn-icon tooltip" data-toggle="modal" data-target="#modal-delete" title="Delete">
+                                                <span class="lucide-icon icon-trash-2 fs-14 text-error"></span>
+                                            </i>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>t1_data_8b688d</strong></td>
+                                        <td>June 28, 2025</td>
+                                        <td>Vikran</td>
+                                        <td>
+                                            <div class="user-card__users mb-0">
+                                                <div class="user-card__users-count">15 users</div>
+                                                <div class="user-card__avatars">
+                                                    <div class="user-card__avatar user-card__avatar-img tooltip"
+                                                        title="Elena">
+                                                        <img src="../static/assets/pages/img/avatar1.jpg" alt="">
+                                                    </div>
+                                                    <div class="user-card__avatar user-card__avatar-img tooltip"
+                                                        title="Sarah">
+                                                        <img src="../static/assets/pages/img/avatar2.png" alt="">
+                                                    </div>
+                                                    <div class="user-card__avatar user-card__avatar-img tooltip"
+                                                        title="Stepneh">
+                                                        <img src="../static/assets/pages/img/avatar3.png" alt="">
+                                                    </div>
+                                                    <div class="user-card__avatar user-card__avatar-img tooltip"
+                                                        title="Louis">
+                                                        <img src="../static/assets/pages/img/avatar4.png" alt="">
+                                                    </div>
+                                                    <div class="user-card__avatar user-card__avatar-more tooltip"
+                                                        data-tooltip-content="#tooltip_content_1">+5</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td><button class="btn btn-sm btn-light" data-toggle="modal" data-target="#myModal">Show Query</button></td>
+                                        <td class="text-right">                             <!-- 6 -->
+                                            <div class="d-flex align-items-center">
+                                            <i class="btn-icon tooltip" data-toggle="modal" data-target="#update_group" title="Edit">
+                                                <span class="lucide-icon icon-pencil fs-14"></span>
+                                            </i>
+                                            <i class="btn-icon tooltip" data-toggle="modal" data-target="#modal-delete" title="Delete">
+                                                <span class="lucide-icon icon-trash-2 fs-14 text-error"></span>
+                                            </i>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>t1_cash_booking_de_8b688d</strong></td>
+                                        <td>July 2, 2025</td>
+                                        <td>Shagul Amith</td>
+                                        <td>
+                                            <div class="user-card__users mb-0">
+                                                <div class="user-card__users-count">8 users</div>
+                                                <div class="user-card__avatars">
+                                                    <div class="user-card__avatar user-card__avatar-img tooltip"
+                                                        title="Elena">
+                                                        <img src="../static/assets/pages/img/avatar1.jpg" alt="">
+                                                    </div>
+                                                    <div class="user-card__avatar user-card__avatar-img tooltip"
+                                                        title="Sarah">
+                                                        <img src="../static/assets/pages/img/avatar2.png" alt="">
+                                                    </div>
+                                                    <div class="user-card__avatar user-card__avatar-img tooltip"
+                                                        title="Stepneh">
+                                                        <img src="../static/assets/pages/img/avatar3.png" alt="">
+                                                    </div>
+                                                    <div class="user-card__avatar user-card__avatar-img tooltip"
+                                                        title="Louis">
+                                                        <img src="../static/assets/pages/img/avatar4.png" alt="">
+                                                    </div>
+                                                    <div class="user-card__avatar user-card__avatar-more tooltip"
+                                                        data-tooltip-content="#tooltip_content_1">+5</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td><button class="btn btn-sm btn-light" data-toggle="modal" data-target="#myModal">Show Query</button></td>
+                                        <td class="text-right">                             <!-- 6 -->
+                                            <div class="d-flex align-items-center">
+                                            <i class="btn-icon tooltip" data-toggle="modal" data-target="#update_group" title="Edit">
+                                                <span class="lucide-icon icon-pencil fs-14"></span>
+                                            </i>
+                                            <i class="btn-icon tooltip" data-toggle="modal" data-target="#modal-delete" title="Delete">
+                                                <span class="lucide-icon icon-trash-2 fs-14 text-error"></span>
+                                            </i>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div id="shared_endpoints" style="display: none;">
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div class="dataTable-header mb-16">
+                                <div class="dataTable-filters-group d-flex">
+                                    <input type="text" id="config-demo_1" class="form-control daterange-picker">
+                                </div>
+                                <div class="dataTable-controls">
+
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-12">
+                            <table id="sharedEndpointTable" class="table sharedEndpointTable hide">
+                                <thead>
+                                    <tr>
+                                        <th>Endpoint Name</th>
+                                        <th><span>Created Date</span></th>
+                                        <th>Creator Name</th>
+                                        <th>Additional Users</th>
+                                        <th>Sql Query</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="sharedEndpointTableBody">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Hidden content for the tooltip -->
+    <div id="tooltipContainer" style="display: none;">
+        <!-- <span id="tooltip_content_1" class="tooltip-templates">
+            <ul class="role-permission-list">
+                <li>Shagul Amith</li>
+                <li>Sasikumar Rajendran</li>
+                <li>Balaji</li>
+                <li>Vijay</li>
+                <li>Srinivasan</li>
+            </ul>
+        </span> -->
+    </div>
+    <!-- Start: Modal -->
+    <div class="modal fade" id="myEndpointQueryModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+        <div class="modal-dialog modal-lg" role="document">
+            <span class="inlinepopupClose modal-close"></span>
+            <div class="modal-content p-0">
+              <div class="modal-header bg-light-primary">
+                <div class="modal-title">
+                  <div class="modal-title__icon">
+                    <span class="lucide-icon icon-database text-primary"></span>
+                  </div>
+                  <div class="modal-title__stack">
+                    <h3>Endpoint Details</h3>
+                    <p>View endpoint configuration and SQL query</p>
+                  </div>
+                </div>
+                <div class="modal-close"></div>
+              </div>
+              <div class="modal-body">
+                  <div class="form-group mb-24">
+                    <label class="form-label text-muted">Endpoint :</label>
+                    <div class="code-mirror">
+                      <i class="icon-copy-clipboard">
+                        <span class="lucide-icon icon-clipboard tooltip" title="Copy to Clipboard"></span>
+                        <span class="lucide-icon icon-check text-primary tooltip" title="Copied !" style="display: none !important;"></span>
+                      </i>
+                      <pre><span>t1_account_trans_8b688d</span></pre>
+                    </div>
+                  </div>
+                  <div class="form-group mb-0">
+                    <label class="form-label text-muted">SQL Query :</label>
+                    <div class="code-mirror">
+                      <i class="icon-copy-clipboard">
+                          <span class="lucide-icon icon-clipboard tooltip" title="Copy to Clipboard"></span>
+                          <span class="lucide-icon icon-check text-primary tooltip" title="Copied !" style="display: none !important;"></span>
+                      </i>
+                      <pre><span>SELECT name, salary</span><span>FROM employees</span><span>WHERE department = 'HR'</span><span>ORDER BY salary DESC;</span></pre>
+                    </div>
+                  </div>
+              </div>
+            </div>
+        </div>
+    </div>
+    <!-- End: Modal -->
+    <!-- Start: InlinePopup -->
+    <div class="inlinepopup display-none">
+        <div class="inlinepopup_content">
+            <div class="brandcard-details-in">
+                <div class="portlet inlinepopup-portlet">
+                    <div class="portlet-title">
+                        <div class="caption">
+                            <span class="d-flex align-items-center">
+                                <span class="lucide-icon icon-database text-primary mr-5"></span>
+                                <span class="caption-subject text-primary">Create new Endpoint</span>
+                            </span>
+                            <span class="caption-desc">Configure your data endpoint settings</span>
+                        </div>
+                    </div>
+                    <div class="portlet-body">
+                        <div class="row">
+
+                            <!-- Schema Name -->
+                            <div class="col-sm-12">
+                                <div class="form-group">
+                                    <label class="form-label">Schema Name <span class="text-error">*</span></label>
+                                    <div class="input-icon">
+                                        <i class="lucide-icon icon-table"></i>
+                                        <input type="text" name="schema_name" id="schemaName" class="form-control type" placeholder="Schema Name">
+                                    </div>
+                                    <div class="error-msg" id="schemaNameError"></div>
+                                </div>
+                            </div>
+
+                            <!-- Table Name -->
+                            <div class="col-sm-12">
+                                <div class="form-group">
+                                    <label class="form-label">Table Name <span class="text-error">*</span></label>
+                                    <div class="input-icon">
+                                        <i class="lucide-icon icon-table"></i>
+                                        <input type="text" name="table_name" id="tableName" class="form-control type" placeholder="Table Name">
+                                    </div>
+                                    <div class="error-msg" id="tableNameError"></div>
+                                </div>
+                            </div>
+
+                            <!-- Source Columns -->
+                            <div class="col-sm-12">
+                                <div class="form-group">
+                                    <label class="form-label">Source Columns (comma-separated, add conversion if needed)
+                                        <!-- <span class="text-error">*</span> -->
+                                    </label>
+                                    <textarea class="form-control type" id="sourceColumns" rows="2" placeholder="eg,column1, column2, column3"></textarea>
+                                    <div class="error-msg" id="sourceColumnsError"></div>
+                                </div>
+                            </div>
+
+                            <!-- Filter Columns -->
+                            <div class="col-sm-12">
+                                <div class="form-group">
+                                    <label class="form-label">Filter Columns (comma-separated, add conversion if needed)
+                                        <!-- <span class="text-error">*</span> -->
+                                    </label>
+                                    <textarea class="form-control type" id="filterColumns" rows="2" placeholder="eg,column1, column2, column3"></textarea>
+                                    <div class="error-msg" id="filterColumnsError"></div>
+                                </div>
+                            </div>
+                            <!-- skeleton -->
+                            <div class="col-sm-12 hide" id="existingEndpointSkeleton">
+                              <div class="skeleton-wrap">
+                                <div class="skeleton line w-35"></div>
+                                 <div class="skeleton line line-xl w-100"></div>
+                              </div>
+                            </div>
+                            <!-- Existing Endpoint -->
+                            <div class="col-sm-12 hide" id="existingEndpoint">
+                                <div class="form-group">
+                                    <label class="form-label display-inline-flex">Existing Endpoint 
+                                        <i class="lucide-icon icon-info fs-14 tooltip"
+                                        title="An endpoint already exists for this table and column. You cannot create another one"></i>
+                                    </label>
+                                    <div class="existing-endpoint">
+                                        <div class="existing-endpoint__body d-flex">
+                                            <label class="checkbox-custom pr-0 mr-5">
+                                                <input type="checkbox" class="existing-endpoint-input" id="notifyCheckbox">
+                                                <span class="checkmark"></span>
+                                            </label>
+                                            <div class="existing-endpoint__stack">
+                                                <span class="existing-endpoint__name" id="existingLink">t1_cash_booking_de_8b688d</span>
+                                                <span class="existing-endpoint__meta">Created by admin <span class="dot"></span> June 16, 2025</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- User Name -->
+                            <div class="col-sm-12 hide" id="userName">
+                                <div class="form-group">
+                                    <label class="form-label" id="userNameLabel">User Name <span class="text-danger">*</span></label>
+                                    <div class="input-icon">
+                                        <i class="lucide-icon icon-user"></i>
+                                        <input type="text" name="user_name" id="userNameInput" class="form-control" placeholder="User Name">
+                                    </div>
+                                    <div class="error-msg" id="userNameInputError"></div>
+                                </div>
+                            </div>
+
+                            <!-- User Email -->
+                            <div class="col-sm-12 hide" id="userEmail">
+                                <div class="form-group">
+                                    <label class="form-label" id="userEmailLabel">User Email <span class="text-danger">*</span></label>
+                                    <div class="input-icon">
+                                        <i class="lucide-icon icon-mail"></i>
+                                        <input type="text" name="user_email" id="userEmailInput" class="form-control" placeholder="User Email Address">
+                                    </div>
+                                    <div class="error-msg" id="userEmailInputError"></div>
+                                </div>
+                            </div>
+
+                            <!-- Endpoint Name -->
+                            <div class="col-sm-12 hide" id="endpointName">
+                                <div class="form-group">
+                                    <label class="form-label">Endpoint Name (optional)</label>
+                                    <div class="input-icon">
+                                        <i class="lucide-icon icon-database"></i>
+                                        <input type="text" name="endpoint_name" id="endpointName" class="form-control" placeholder="Cash_booking_Endpoint">
+                                    </div>
+                                    <span class="help-block d-flex align-items-center">Custom endpoint name (auto generated if empty)</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Footer Buttons -->
+                        <div class="portlet-footer">
+                            <div class="d-flex align-items-center justify-content-end">
+                                <button class="btn btn-outline-grey" id="cancelBtn">
+                                    Cancel
+                                    <span class="spinner-loader visibility-hidden">
+                                        <span class="spinner-border spinner-border-sm"></span>
+                                    </span>
+                                </button>
+                                <button class="btn btn-primary" id="createEndpointBtn" disabled>
+                                    <span class="d-flex align-items-center" id ="createTextBlock">
+                                        <span class="lucide-icon icon-check btn-icon-primary-light mr-5"></span>
+                                        Create Endpoint
+                                    </span>
+                                    <span class="spinner-loader visibility-hidden" id="createLoader">
+                                        <span class="spinner-border spinner-border-sm"></span>
+                                    </span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Response Message -->
+                        <div id="responseMsg" class="mt-3 fw-semibold"></div>
+                        <div id="fieldsError" class="mt-3 text-error"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <span class="inlinepopupClose"></span>
+    </div>
+    <!-- End: InlinePopup -->
+    <!-- Start: warning Modal -->
+    <div class="modal fade" id="myWarningModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-alert">
+                    <div class="modal-alert__main text-center">
+                        <h2>Delete Endpoint</h2>
+                        <p>Are you sure you want to delete this endpoint? All users associated with this endpoint will be notified via email with the endpoint details.</p>
+                    </div>
+                    <div class="modal-alert__action">
+                        <button class="btn btn-outline-grey" data-dismiss="modal">
+                            Cancel
+                            <span class="spinner-loader visibility-hidden">
+                                <span
+                                    class="spinner-border spinner-border-sm"></span><!-- Add class "spinner-border--dark" for dark spinner and remove "spinner-border-sm" for large size spinner -->
+                            </span>
+                        </button>
+                        <button id="alert_delete_btn" class="btn btn-danger" data-dismiss="modal">
+                            <span class="d-flex align-items-center">
+                                Delete
+                            </span>
+                            <span class="spinner-loader visibility-hidden">
+                                <span
+                                    class="spinner-border spinner-border-sm"></span><!-- Add class "spinner-border--dark" for dark spinner and remove "spinner-border-sm" for large size spinner -->
+                            </span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- End: warning Modal -->
+     <!-- Start: Success Modal -->
+    <div class="modal fade" id="successModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content position-relative">
+                <button type="button" class="close position-absolute top-0 end-0 m-3" data-dismiss="modal" aria-label="Close" style="font-size: 1.5rem;">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+                <div class="modal-alert">
+                    <div class="modal-alert__main text-center">
+                        <h2>Endpoint is Created</h2>
+                        <p>The endpoint details have been sent to your Gmail inbox.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- End: Success Modal -->
+   
+    <!-- BEGIN: Core plugins -->
+    <script src="../static/assets/global/plugins/jquery.min.js" type="text/javascript"></script>
+    <script src="../static/assets/global/plugins/bootstrap/js/bootstrap.min.js" type="text/javascript"></script>
+    <script src="../static/assets/global/plugins/js.cookie.min.js" type="text/javascript"></script>
+    <script src="../static/assets/global/plugins/jquery-slimscroll/jquery.slimscroll.min.js"
+        type="text/javascript"></script>
+    <script src="../static/assets/global/plugins/jquery.blockui.min.js" type="text/javascript"></script>
+    <script src="../static/assets/global/plugins/bootstrap-switch/js/bootstrap-switch.min.js"
+        type="text/javascript"></script>
+    <script src="../static/assets/global/plugins/toastr/toastr.min.js" type="text/javascript"></script>
+    <!-- END: Core plugins -->
+
+    <!-- BEGIN: Theme global scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/moment@2.29.4/moment.min.js"></script>
+    <script src="../static/assets/global/plugins/dateRangePicker/dateRangePicker.js" type="text/javascript"></script>
+    <script src="../static/assets/global/plugins/datatables/datatables.min.js"></script>
+    <script src="../static/assets/global/plugins/select-2/select-2.min.js"></script>
+    <script src="../static/assets/global/scripts/app.min.js" type="text/javascript"></script>
+    <script src="../static/assets/global/scripts/toast.js" type="text/javascript"></script>
+    <!-- END: Theme global scripts -->
+
+    <!-- BEGIN: Theme layout scripts -->
+    <script src="../static/assets/layouts/scripts/layout.min.js" type="text/javascript"></script>
+    <script src="../static/assets/layouts/scripts/demo.min.js" type="text/javascript"></script>
+    <!-- End: Theme layout scripts -->
+
+    <!-- BEGIN: Custom scripts -->
+    <script src="../static/assets/global/plugins/tooltipster/tooltipster.js"></script>
+    <script src="../static/js/sidebar_highlighter.js" type="text/javascript"></script>
+    <script src="../static/js/dynamic-api-portlet.js" type="text/javascript"></script>
+    <script src="../static/js/dynamic-api-table.js" tabindex="text/javascript"></script>
+    <!-- End: Custom scripts -->
+
+    <script>
+        // $(document).ready(function () {
+            // Find table header cells with no title
+        //     const nonSortableColumns = [];
+        //     $('.pipelineTable thead th').each(function (index) {
+        //         if ($(this).text().trim() === '') {
+        //             nonSortableColumns.push(index);
+        //         }
+        //     });
+
+        //     // Initialize DataTables with sorting disabled for those columns
+        //     const table = $('.pipelineTable').DataTable({
+        //         columnDefs: [
+        //             {
+        //                 targets: nonSortableColumns,
+        //                 orderable: false
+        //             }
+        //         ],
+        //         language: {
+        //             search: "", // Remove the "Search:" label text
+        //             searchPlaceholder: "Search" // Add custom placeholder
+        //         },
+        //         info: false,        // Hides the "Showing 1 to X of Y entries"
+        //         lengthChange: false, // Hides the "Show X entries" dropdown
+        //     });
+
+        //     // Move default search input to custom container
+        //     $('.dataTables_filter').appendTo('.dataTable-controls');
+
+        //     // Move the <table> into a .table-responsive wrapper *only*
+        //     const tableElement = $('.pipelineTable');
+        //     tableElement.wrap('<div class="table-responsive"></div>');
+        // });
+
+        //Tooltiop open
+        $(document).ready(function () {
+            $('.filter-dropdown .dropdown-menu').on('click', function (e) {
+                e.stopPropagation();
+            });
+            $(function () {
+                setTimeout(() => {
+                    $('.tooltip').tooltipster({
+                        contentAsHTML: true,
+                        maxWidth: 300
+                    });
+                }, 300); // adjust if needed (200–500ms usually works)
+            });
+        });
+
+        // Custom Select2 dropdown options
+        // $(document).ready(function () {
+        //     const $select = $('.my-select');
+        //     $select.select2({
+        //         placeholder: 'Select an option',
+        //         allowClear: true,
+        //         dropdownParent: $('body'), // Ensures visibility on any layout
+        //         templateResult: function (data) {
+        //             if (!data.id) return data.text;
+
+        //             const title = $(data.element).data('title');
+        //             const desc = $(data.element).data('desc');
+
+        //             return $(`
+        //         <div style="line-height: 1.2;">
+        //             <div class="select2-results__option-title">${title}</div>
+        //             <div class="select2-results__option-desc">${desc}</div>
+        //         </div>
+        //         `);
+        //         },
+        //         templateSelection: function (data) {
+        //             return data.text || data.id;
+        //         }
+        //     });
+        // });
+
+        // const endPoint = document.querySelector('#create_endpoint');
+        // endPoint.addEventListener('click', function () {
+        //     $('.inlinepopup').toggleClass('display-none');
+        // })
+       
+        $('.icon-copy-clipboard').on('click', function () {
+            const clipboard =  $(this).children('.icon-clipboard').get(0);
+            const check =  $(this).children('.icon-check').get(0);
+            clipboard.style.setProperty('display', 'none', 'important');
+            check.style.setProperty('display', 'flex', 'important');
+          setTimeout(() => {
+            clipboard.style.setProperty('display', 'flex', 'important');
+            check.style.setProperty('display', 'none', 'important');
+          }, 2500);
+        })
+    </script>
+
+    <script>
+        // $('#config-demo').daterangepicker({
+        //     parentEl: 'body', // or a closer container like '.modal-body'
+        //     opens: 'center', // or 'auto'
+        //     alwaysShowCalendars: true,
+        //     autoUpdateInput: false,
+        //     locale: {
+        //         format: 'DD-MM-YYYY'
+        //     },
+        //     ranges: {
+        //         'Today': [moment(), moment()],
+        //         'Yesterday': [moment().subtract(1, 'days'), moment().subtract(1, 'days')],
+        //         'Last 7 Days': [moment().subtract(6, 'days'), moment()],
+        //         'Last 30 Days': [moment().subtract(29, 'days'), moment()],
+        //         'This Month': [moment().startOf('month'), moment().endOf('month')],
+        //         'Last Month': [moment().subtract(1, 'month').startOf('month'), moment().subtract(1, 'month').endOf('month')]
+        //     }
+        // }, function (start, end, label) {
+        //     $('#config-demo').val(start.format('YYYY-MM-DD') + ' - ' + end.format('YYYY-MM-DD'));
+        // });
+    </script>
+</body>
+</html>

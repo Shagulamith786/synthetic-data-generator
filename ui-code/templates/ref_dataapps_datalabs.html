@@ -1,0 +1,111 @@
+<div id="div_datalabs" style="display:none;">
+    <div class="row">
+        <div class="col-md-12">
+            <h4 class="wizard-infotext text-light-gray"><strong>Select a destination for your
+                data</strong> - Choose your destination from the options below, or invite someone
+                from your team to help set this up.</h4>
+                <hr />
+        </div>
+    </div>
+    <div id="brandcard-container" class="clearfix monitor-brandcard brandcard-toggle">
+        <div class="col-md-12">
+            <div class="portlet light ">
+                <div class="portlet-title">
+                    <div class="caption">
+                        <i class="fa fa-table font-dark"></i>
+                        <span class="caption-subject font-dark bold uppercase">Sample Data</span>
+                    </div>
+                </div>
+                <div class="portlet-body">
+
+                    <div class="table-theme table-scrollable">
+                        <table class="table table-striped table-bordered table-hover order-column"
+                        id="input_table">
+                        </table>
+                    </div>
+
+                    <div class="portlet-body" id="repeater">
+
+
+                        <div class="mt-repeater repeater-group clearfix">
+                            <div data-repeater-list="group-a" name="repeater-1" id="repeater-1">
+                                <div data-repeater-item class="mt-repeater-item">
+                                    <div class="well well-sm pos-r">
+                                        <div class="row" id="datalabs_rules">
+                                            <div class="form-group col-md-6 col-sm-6">
+                                                <label for="select2-button-addons-single-input-group-datalabs"
+                                                       class="control-label">Select scope</label>
+                                                <div class="input-group select2-bootstrap-prepend"
+                                                     name="scope" id="scope">
+                                                    <div class="input-group-btn">
+                                                        <button type="button"
+                                                                class="btn btn-default dropdown-toggle"
+                                                                data-toggle="dropdown"> Scope
+                                                            <span class="caret"></span>
+                                                        </button>
+                                                        <ul class="dropdown-menu">
+                                                            <li>
+                                                                <a onclick="get_attr1(this);">Attribute</a>
+                                                            </li>
+
+                                                        </ul>
+                                                    </div>
+                                                    <select multiple
+                                                            id="select2-button-addons-single-input-group-datalabs"
+                                                            class="form-control js-data-example-ajax">
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <div class="form-group col-md-3 col-sm-3">
+                                                <div class="mt-repeater-input">
+                                                    <label class="control-label"><strong>Rule</strong>
+                                                        <i id="rule_desc"
+                                                           class="fa fa-question-circle tour-tooltip font-red"
+                                                           data-toggle="tooltip"
+                                                           data-placement="top" title="Description"
+                                                           aria-hidden="true"
+                                                           data-original-title="Close"></i>
+                                                    </label>
+                                                    <br/>
+                                                    <select name="select-input"
+                                                            onchange="getval1(this);"
+                                                            class="form-control" id="rule_id">
+
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <div class="form-group col-md-3 col-sm-3">
+                                                <label>&nbsp;</label>
+                                            </div>
+
+                                            <div class="form-group col-md-12 col-sm-12" id="params">
+                                        </div>
+                                            <div id ="conditions" class="form-group col-md-12 col-sm-12">
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- /.repeater-group -->
+                    <div class="text-right mb-15">
+                        <a href="javascript:apply_rules();" data-repeater-create
+                           class="btn btn-primary mt-repeater-add">
+                            <i class="fa fa-paper-plane"></i> Apply</a>
+                    </div>
+
+                    <div class="table-theme table-scrollable" id="result_table_div" style="display:none;">
+                        <table class="table table-striped table-bordered table-hover order-column"
+                        id="result_table">
+                        </table>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+

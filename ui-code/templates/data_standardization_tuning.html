@@ -1,0 +1,3070 @@
+<!DOCTYPE html>
+<!--[if IE 8]>
+<html lang="en" class="ie8 no-js"> <![endif]-->
+<!--[if IE 9]>
+<html lang="en" class="ie9 no-js"> <![endif]-->
+<!--[if !IE]><!-->
+<html lang="en">
+<!--<![endif]-->
+<!-- BEGIN HEAD -->
+
+<head>
+    <meta charset="utf-8"/>
+    <title>A3-Framework</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta content="width=device-width, initial-scale=1" name="viewport"/>
+    <meta content="A3-Framework" name="description"/>
+    <meta content="" name="author"/>
+
+    <!-- BEGIN: Global mandatory styles -->
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans:400,300,600,700&subset=all"
+          rel="stylesheet" type="text/css"/>
+    <link href="../static/assets/global/plugins/font-awesome/css/font-awesome.min.css"
+          rel="stylesheet" type="text/css"/>
+    <link href="../static/assets/global/plugins/simple-line-icons/simple-line-icons.min.css"
+          rel="stylesheet" type="text/css"/>
+    <link href="../static/assets/global/plugins/bootstrap/css/bootstrap.min.css" rel="stylesheet"
+          type="text/css"/>
+    <link href="../static/assets/global/plugins/bootstrap-switch/css/bootstrap-switch.min.css"
+          rel="stylesheet" type="text/css"/>
+          <link href="../static/google-icons/google-material-icons.css" rel="stylesheet" type="text/css">
+    <!-- <link href="../static/google-icons/google-material-symbols.css" rel="stylesheet" type="text/css"> -->
+    <link href="../static/google-icons/google-material-symbols-rounded.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lucide-static@0.518.0/font/lucide.css" />
+    <!-- END: Global mandatory styles -->
+
+    <!-- BEGIN: Theme global styles -->
+    <link href="../static/assets/global/css/components-rounded.min.css" rel="stylesheet"
+          id="style_components" type="text/css"/>
+    <link href="../static/assets/global/css/plugins.min.css" rel="stylesheet" type="text/css"/>
+    <!-- END: Theme global styles -->
+
+    <!-- BEGIN: Theme layout styles -->
+    <link href="../static/assets/layouts/css/layout.min.css" rel="stylesheet" type="text/css"/>
+    <link href="../static/assets/layouts/css/themes/blue.min.css" rel="stylesheet" type="text/css"
+          id="style_color"/>
+    <link href="../static/assets/layouts/css/custom.min.css" rel="stylesheet" type="text/css"/>
+    <!-- END: Theme layout styles -->
+
+    <!-- BEGIN: Page level styles -->
+    <link href="../static/assets/pages/css/piperr-style.css" rel="stylesheet" type="text/css"/>
+    <!-- END: Page level styles -->
+
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.10.15/css/jquery.dataTables.min.css">
+
+
+    <link rel="shortcut icon" href="../static/assets/pages/img/favicon/favicon.ico" />
+</head>
+
+<body class="page-header-fixed page-sidebar-closed-hide-logo page-container-bg-solid page-sidebar-fixed">
+{% include 'pageheader.html' %}
+<div class="clearfix"></div>
+<div class="page-container">
+    {% include 'pagesidebar.html' %}
+    <div class="page-content-wrapper">
+        <div class="page-content">
+            <div class="alert alert-success" style="display:none;"></div>
+            <div class="alert alert-danger" style="display:none;"></div>
+            <div class="page-bar">
+                <ul class="page-breadcrumb">
+                    <li>
+                        <i class="fa fa-briefcase"></i>
+                        <span>Pipeline</span>
+                        <i class="fa fa-angle-right"></i>
+                    </li>
+                    <li>
+                        <span id="page_heading"></span>
+                    </li>
+                </ul>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <!-- BEGIN EXAMPLE TABLE PORTLET-->
+                    <div class="portlet light ">
+                        <div class="portlet-title">
+                            <div class="caption font-dark">
+                                <i class="icon-settings font-dark"></i>
+                                <span class="caption-subject bold uppercase"> Training Data</span>
+                            </div>
+                        </div>
+                        <div class="portlet-body">
+                            <table class="table table-striped table-bordered table-hover  order-column"
+                                   id="sample_1">
+                                <thead>
+                                <tr>
+                                    <th> Name</th>
+                                    <th> First Name</th>
+                                    <th> Last Name</th>
+                                    <th> Gender</th>
+                                    <th> Status</th>
+                                    <th> Actions</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                <tr class="odd gradeX">
+                                    <td> INDIAN COMMERC CO PLTD</td>
+                                    <td> INDIAN</td>
+                                    <td>PLTD</td>
+                                    <td>male</td>
+                                    <td>
+                                        <span id="label_st_1" class="label label-sm label-info"> not trained </span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-xs green dropdown-toggle"
+                                                    type="button" data-toggle="dropdown"
+                                                    aria-expanded="false"> Actions
+                                                <i class="fa fa-angle-down"></i>
+                                            </button>
+                                            <ul class="dropdown-menu pull-left" role="menu">
+                                                <li>
+                                                    <a id="button_st_app_1" href="javascript:;">
+                                                        <i class="icon-docs"></i> Approve </a>
+                                                </li>
+                                                <li>
+                                                    <a id="button_st_rej_1" href="javascript:;">
+                                                        <i class="icon-tag"></i> Reject </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="odd gradeX">
+                                    <td> a a</td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td>
+                                        <span id="label_st_2" class="label label-sm label-info"> not trained </span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-xs green dropdown-toggle"
+                                                    type="button" data-toggle="dropdown"
+                                                    aria-expanded="false"> Actions
+                                                <i class="fa fa-angle-down"></i>
+                                            </button>
+                                            <ul class="dropdown-menu pull-left" role="menu">
+                                                <li>
+                                                    <a id="button_st_app_2" href="javascript:;">
+                                                        <i class="icon-docs"></i> Approve </a>
+                                                </li>
+                                                <li>
+                                                    <a id="button_st_rej_2" href="javascript:;">
+                                                        <i class="icon-tag"></i> Reject </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="odd gradeX">
+                                    <td> a ghosh</td>
+                                    <td></td>
+                                    <td>ghosh</td>
+                                    <td>male</td>
+                                    <td>
+                                        <span id="label_st_3" class="label label-sm label-info"> not trained </span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-xs green dropdown-toggle"
+                                                    type="button" data-toggle="dropdown"
+                                                    aria-expanded="false"> Actions
+                                                <i class="fa fa-angle-down"></i>
+                                            </button>
+                                            <ul class="dropdown-menu pull-left" role="menu">
+                                                <li>
+                                                    <a id="button_st_app_3" href="javascript:;">
+                                                        <i class="icon-docs"></i> Approve </a>
+                                                </li>
+                                                <li>
+                                                    <a id="button_st_rej_3" href="javascript:;">
+                                                        <i class="icon-tag"></i> Reject </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="odd gradeX">
+                                    <td> A PRIYANTH</td>
+                                    <td> PRIYANTH</td>
+                                    <td></td>
+                                    <td>male</td>
+                                    <td>
+                                        <span id="label_st_4" class="label label-sm label-info"> not trained </span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-xs green dropdown-toggle"
+                                                    type="button" data-toggle="dropdown"
+                                                    aria-expanded="false"> Actions
+                                                <i class="fa fa-angle-down"></i>
+                                            </button>
+                                            <ul class="dropdown-menu pull-left" role="menu">
+                                                <li>
+                                                    <a id="button_st_app_4" href="javascript:;">
+                                                        <i class="icon-docs"></i> Approve </a>
+                                                </li>
+                                                <li>
+                                                    <a id="button_st_rej_4" href="javascript:;">
+                                                        <i class="icon-tag"></i> Reject </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="odd gradeX">
+                                    <td> A RAMBABU</td>
+                                    <td> RAMBABU</td>
+                                    <td></td>
+                                    <td>male</td>
+                                    <td>
+                                        <span id="label_st_5" class="label label-sm label-info"> not trained </span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-xs green dropdown-toggle"
+                                                    type="button" data-toggle="dropdown"
+                                                    aria-expanded="false"> Actions
+                                                <i class="fa fa-angle-down"></i>
+                                            </button>
+                                            <ul class="dropdown-menu pull-left" role="menu">
+                                                <li>
+                                                    <a id="button_st_app_5" href="javascript:;">
+                                                        <i class="icon-docs"></i> Approve </a>
+                                                </li>
+                                                <li>
+                                                    <a id="button_st_rej_5" href="javascript:;">
+                                                        <i class="icon-tag"></i> Reject </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="odd gradeX">
+                                    <td> a sakhare</td>
+                                    <td></td>
+                                    <td>sakhare</td>
+                                    <td>male</td>
+                                    <td>
+                                        <span id="label_st_6" class="label label-sm label-info"> not trained </span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-xs green dropdown-toggle"
+                                                    type="button" data-toggle="dropdown"
+                                                    aria-expanded="false"> Actions
+                                                <i class="fa fa-angle-down"></i>
+                                            </button>
+                                            <ul class="dropdown-menu pull-left" role="menu">
+                                                <li>
+                                                    <a id="button_st_app_6" href="javascript:;">
+                                                        <i class="icon-docs"></i> Approve </a>
+                                                </li>
+                                                <li>
+                                                    <a id="button_st_rej_6" href="javascript:;">
+                                                        <i class="icon-tag"></i> Reject </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="odd gradeX">
+                                    <td> a srinivas</td>
+                                    <td></td>
+                                    <td>srinivas</td>
+                                    <td>male</td>
+                                    <td>
+                                        <span id="label_st_7" class="label label-sm label-info"> not trained </span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-xs green dropdown-toggle"
+                                                    type="button" data-toggle="dropdown"
+                                                    aria-expanded="false"> Actions
+                                                <i class="fa fa-angle-down"></i>
+                                            </button>
+                                            <ul class="dropdown-menu pull-left" role="menu">
+                                                <li>
+                                                    <a id="button_st_app_7" href="javascript:;">
+                                                        <i class="icon-docs"></i> Approve </a>
+                                                </li>
+                                                <li>
+                                                    <a id="button_st_rej_7" href="javascript:;">
+                                                        <i class="icon-tag"></i> Reject </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="odd gradeX">
+                                    <td> aabha na</td>
+                                    <td> aabha</td>
+                                    <td></td>
+                                    <td>female</td>
+                                    <td>
+                                        <span id="label_st_8" class="label label-sm label-info"> not trained </span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-xs green dropdown-toggle"
+                                                    type="button" data-toggle="dropdown"
+                                                    aria-expanded="false"> Actions
+                                                <i class="fa fa-angle-down"></i>
+                                            </button>
+                                            <ul class="dropdown-menu pull-left" role="menu">
+                                                <li>
+                                                    <a id="button_st_app_8" href="javascript:;">
+                                                        <i class="icon-docs"></i> Approve </a>
+                                                </li>
+                                                <li>
+                                                    <a id="button_st_rej_8" href="javascript:;">
+                                                        <i class="icon-tag"></i> Reject </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="odd gradeX">
+                                    <td> AADITYA P</td>
+                                    <td> AADITYA</td>
+                                    <td></td>
+                                    <td>male</td>
+                                    <td>
+                                        <span id="label_st_9" class="label label-sm label-info"> not trained </span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-xs green dropdown-toggle"
+                                                    type="button" data-toggle="dropdown"
+                                                    aria-expanded="false"> Actions
+                                                <i class="fa fa-angle-down"></i>
+                                            </button>
+                                            <ul class="dropdown-menu pull-left" role="menu">
+                                                <li>
+                                                    <a id="button_st_app_9" href="javascript:;">
+                                                        <i class="icon-docs"></i> Approve </a>
+                                                </li>
+                                                <li>
+                                                    <a id="button_st_rej_9" href="javascript:;">
+                                                        <i class="icon-tag"></i> Reject </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="odd gradeX">
+                                    <td> aamir rasool</td>
+                                    <td> aamir</td>
+                                    <td>rasool</td>
+                                    <td>male</td>
+                                    <td>
+                                        <span id="label_st_10" class="label label-sm label-info"> not trained </span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-xs green dropdown-toggle"
+                                                    type="button" data-toggle="dropdown"
+                                                    aria-expanded="false"> Actions
+                                                <i class="fa fa-angle-down"></i>
+                                            </button>
+                                            <ul class="dropdown-menu pull-left" role="menu">
+                                                <li>
+                                                    <a id="button_st_app_10" href="javascript:;">
+                                                        <i class="icon-docs"></i> Approve </a>
+                                                </li>
+                                                <li>
+                                                    <a id="button_st_rej_10" href="javascript:;">
+                                                        <i class="icon-tag"></i> Reject </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="odd gradeX">
+                                    <td> AANAM</td>
+                                    <td> AANAM</td>
+                                    <td></td>
+                                    <td>female</td>
+                                    <td>
+                                        <span id="label_st_11" class="label label-sm label-info"> not trained </span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-xs green dropdown-toggle"
+                                                    type="button" data-toggle="dropdown"
+                                                    aria-expanded="false"> Actions
+                                                <i class="fa fa-angle-down"></i>
+                                            </button>
+                                            <ul class="dropdown-menu pull-left" role="menu">
+                                                <li>
+                                                    <a id="button_st_app_11" href="javascript:;">
+                                                        <i class="icon-docs"></i> Approve </a>
+                                                </li>
+                                                <li>
+                                                    <a id="button_st_rej_11" href="javascript:;">
+                                                        <i class="icon-tag"></i> Reject </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="odd gradeX">
+                                    <td> AANSHI SHARMA</td>
+                                    <td> AANSHI</td>
+                                    <td>SHARMA</td>
+                                    <td>female</td>
+                                    <td>
+                                        <span id="label_st_12" class="label label-sm label-info"> not trained </span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-xs green dropdown-toggle"
+                                                    type="button" data-toggle="dropdown"
+                                                    aria-expanded="false"> Actions
+                                                <i class="fa fa-angle-down"></i>
+                                            </button>
+                                            <ul class="dropdown-menu pull-left" role="menu">
+                                                <li>
+                                                    <a id="button_st_app_12" href="javascript:;">
+                                                        <i class="icon-docs"></i> Approve </a>
+                                                </li>
+                                                <li>
+                                                    <a id="button_st_rej_12" href="javascript:;">
+                                                        <i class="icon-tag"></i> Reject </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="odd gradeX">
+                                    <td> ABDUL HAKKEEM</td>
+                                    <td> ABDUL</td>
+                                    <td>HAKKEEM</td>
+                                    <td>male</td>
+                                    <td>
+                                        <span id="label_st_13" class="label label-sm label-info"> not trained </span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-xs green dropdown-toggle"
+                                                    type="button" data-toggle="dropdown"
+                                                    aria-expanded="false"> Actions
+                                                <i class="fa fa-angle-down"></i>
+                                            </button>
+                                            <ul class="dropdown-menu pull-left" role="menu">
+                                                <li>
+                                                    <a id="button_st_app_13" href="javascript:;">
+                                                        <i class="icon-docs"></i> Approve </a>
+                                                </li>
+                                                <li>
+                                                    <a id="button_st_rej_13" href="javascript:;">
+                                                        <i class="icon-tag"></i> Reject </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="odd gradeX">
+                                    <td> abha ji</td>
+                                    <td> abha</td>
+                                    <td></td>
+                                    <td>male</td>
+                                    <td>
+                                        <span id="label_st_14" class="label label-sm label-info"> not trained </span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-xs green dropdown-toggle"
+                                                    type="button" data-toggle="dropdown"
+                                                    aria-expanded="false"> Actions
+                                                <i class="fa fa-angle-down"></i>
+                                            </button>
+                                            <ul class="dropdown-menu pull-left" role="menu">
+                                                <li>
+                                                    <a id="button_st_app_14" href="javascript:;">
+                                                        <i class="icon-docs"></i> Approve </a>
+                                                </li>
+                                                <li>
+                                                    <a id="button_st_rej_14" href="javascript:;">
+                                                        <i class="icon-tag"></i> Reject </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="odd gradeX">
+                                    <td> abhi lkklk</td>
+                                    <td> abhi</td>
+                                    <td></td>
+                                    <td>female</td>
+                                    <td>
+                                        <span id="label_st_15" class="label label-sm label-info"> not trained </span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-xs green dropdown-toggle"
+                                                    type="button" data-toggle="dropdown"
+                                                    aria-expanded="false"> Actions
+                                                <i class="fa fa-angle-down"></i>
+                                            </button>
+                                            <ul class="dropdown-menu pull-left" role="menu">
+                                                <li>
+                                                    <a id="button_st_app_15" href="javascript:;">
+                                                        <i class="icon-docs"></i> Approve </a>
+                                                </li>
+                                                <li>
+                                                    <a id="button_st_rej_15" href="javascript:;">
+                                                        <i class="icon-tag"></i> Reject </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="odd gradeX">
+                                    <td> Abhijeet</td>
+                                    <td> Abhijeet</td>
+                                    <td></td>
+                                    <td>male</td>
+                                    <td>
+                                        <span id="label_st_16" class="label label-sm label-info"> not trained </span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-xs green dropdown-toggle"
+                                                    type="button" data-toggle="dropdown"
+                                                    aria-expanded="false"> Actions
+                                                <i class="fa fa-angle-down"></i>
+                                            </button>
+                                            <ul class="dropdown-menu pull-left" role="menu">
+                                                <li>
+                                                    <a id="button_st_app_16" href="javascript:;">
+                                                        <i class="icon-docs"></i> Approve </a>
+                                                </li>
+                                                <li>
+                                                    <a id="button_st_rej_16" href="javascript:;">
+                                                        <i class="icon-tag"></i> Reject </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="odd gradeX">
+                                    <td> abhijeet ji</td>
+                                    <td> abhijeet</td>
+                                    <td></td>
+                                    <td>male</td>
+                                    <td>
+                                        <span id="label_st_17" class="label label-sm label-info"> not trained </span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-xs green dropdown-toggle"
+                                                    type="button" data-toggle="dropdown"
+                                                    aria-expanded="false"> Actions
+                                                <i class="fa fa-angle-down"></i>
+                                            </button>
+                                            <ul class="dropdown-menu pull-left" role="menu">
+                                                <li>
+                                                    <a id="button_st_app_17" href="javascript:;">
+                                                        <i class="icon-docs"></i> Approve </a>
+                                                </li>
+                                                <li>
+                                                    <a id="button_st_rej_17" href="javascript:;">
+                                                        <i class="icon-tag"></i> Reject </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="odd gradeX">
+                                    <td> ABHILASH MR</td>
+                                    <td> ABHILASH</td>
+                                    <td></td>
+                                    <td>male</td>
+                                    <td>
+                                        <span id="label_st_18" class="label label-sm label-info"> not trained </span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-xs green dropdown-toggle"
+                                                    type="button" data-toggle="dropdown"
+                                                    aria-expanded="false"> Actions
+                                                <i class="fa fa-angle-down"></i>
+                                            </button>
+                                            <ul class="dropdown-menu pull-left" role="menu">
+                                                <li>
+                                                    <a id="button_st_app_18" href="javascript:;">
+                                                        <i class="icon-docs"></i> Approve </a>
+                                                </li>
+                                                <li>
+                                                    <a id="button_st_rej_18" href="javascript:;">
+                                                        <i class="icon-tag"></i> Reject </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="odd gradeX">
+                                    <td> abhilasha na</td>
+                                    <td> abhilasha</td>
+                                    <td></td>
+                                    <td>female</td>
+                                    <td>
+                                        <span id="label_st_19" class="label label-sm label-info"> not trained </span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-xs green dropdown-toggle"
+                                                    type="button" data-toggle="dropdown"
+                                                    aria-expanded="false"> Actions
+                                                <i class="fa fa-angle-down"></i>
+                                            </button>
+                                            <ul class="dropdown-menu pull-left" role="menu">
+                                                <li>
+                                                    <a id="button_st_app_19" href="javascript:;">
+                                                        <i class="icon-docs"></i> Approve </a>
+                                                </li>
+                                                <li>
+                                                    <a id="button_st_rej_19" href="javascript:;">
+                                                        <i class="icon-tag"></i> Reject </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="odd gradeX">
+                                    <td> ABHILASHA SINGH</td>
+                                    <td> ABHILASHA</td>
+                                    <td>SINGH</td>
+                                    <td>female</td>
+                                    <td>
+                                        <span id="label_st_20" class="label label-sm label-info"> not trained </span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-xs green dropdown-toggle"
+                                                    type="button" data-toggle="dropdown"
+                                                    aria-expanded="false"> Actions
+                                                <i class="fa fa-angle-down"></i>
+                                            </button>
+                                            <ul class="dropdown-menu pull-left" role="menu">
+                                                <li>
+                                                    <a id="button_st_app_20" href="javascript:;">
+                                                        <i class="icon-docs"></i> Approve </a>
+                                                </li>
+                                                <li>
+                                                    <a id="button_st_rej_20" href="javascript:;">
+                                                        <i class="icon-tag"></i> Reject </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="odd gradeX">
+                                    <td> ABHINAY NA</td>
+                                    <td> ABHINAYA</td>
+                                    <td></td>
+                                    <td>female</td>
+                                    <td>
+                                        <span id="label_st_21" class="label label-sm label-info"> not trained </span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-xs green dropdown-toggle"
+                                                    type="button" data-toggle="dropdown"
+                                                    aria-expanded="false"> Actions
+                                                <i class="fa fa-angle-down"></i>
+                                            </button>
+                                            <ul class="dropdown-menu pull-left" role="menu">
+                                                <li>
+                                                    <a id="button_st_app_21" href="javascript:;">
+                                                        <i class="icon-docs"></i> Approve </a>
+                                                </li>
+                                                <li>
+                                                    <a id="button_st_rej_21" href="javascript:;">
+                                                        <i class="icon-tag"></i> Reject </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="odd gradeX">
+                                    <td> abhisek yadav</td>
+                                    <td> abhisek</td>
+                                    <td>yadav</td>
+                                    <td>male</td>
+                                    <td>
+                                        <span id="label_st_22" class="label label-sm label-info"> not trained </span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-xs green dropdown-toggle"
+                                                    type="button" data-toggle="dropdown"
+                                                    aria-expanded="false"> Actions
+                                                <i class="fa fa-angle-down"></i>
+                                            </button>
+                                            <ul class="dropdown-menu pull-left" role="menu">
+                                                <li>
+                                                    <a id="button_st_app_22" href="javascript:;">
+                                                        <i class="icon-docs"></i> Approve </a>
+                                                </li>
+                                                <li>
+                                                    <a id="button_st_rej_22" href="javascript:;">
+                                                        <i class="icon-tag"></i> Reject </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="odd gradeX">
+                                    <td> ABHISHAK M</td>
+                                    <td> ABHISHEK</td>
+                                    <td></td>
+                                    <td>male</td>
+                                    <td>
+                                        <span id="label_st_23" class="label label-sm label-info"> not trained </span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-xs green dropdown-toggle"
+                                                    type="button" data-toggle="dropdown"
+                                                    aria-expanded="false"> Actions
+                                                <i class="fa fa-angle-down"></i>
+                                            </button>
+                                            <ul class="dropdown-menu pull-left" role="menu">
+                                                <li>
+                                                    <a id="button_st_app_23" href="javascript:;">
+                                                        <i class="icon-docs"></i> Approve </a>
+                                                </li>
+                                                <li>
+                                                    <a id="button_st_rej_23" href="javascript:;">
+                                                        <i class="icon-tag"></i> Reject </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="odd gradeX">
+                                    <td> abhishek biswas</td>
+                                    <td> abhishek</td>
+                                    <td>biswas</td>
+                                    <td>male</td>
+                                    <td>
+                                        <span id="label_st_24" class="label label-sm label-info"> not trained </span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-xs green dropdown-toggle"
+                                                    type="button" data-toggle="dropdown"
+                                                    aria-expanded="false"> Actions
+                                                <i class="fa fa-angle-down"></i>
+                                            </button>
+                                            <ul class="dropdown-menu pull-left" role="menu">
+                                                <li>
+                                                    <a id="button_st_app_24" href="javascript:;">
+                                                        <i class="icon-docs"></i> Approve </a>
+                                                </li>
+                                                <li>
+                                                    <a id="button_st_rej_24" href="javascript:;">
+                                                        <i class="icon-tag"></i> Reject </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="odd gradeX">
+                                    <td> ABHISHEK C</td>
+                                    <td> ABHISHEK</td>
+                                    <td></td>
+                                    <td>male</td>
+                                    <td>
+                                        <span id="label_st_25" class="label label-sm label-info"> not trained </span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-xs green dropdown-toggle"
+                                                    type="button" data-toggle="dropdown"
+                                                    aria-expanded="false"> Actions
+                                                <i class="fa fa-angle-down"></i>
+                                            </button>
+                                            <ul class="dropdown-menu pull-left" role="menu">
+                                                <li>
+                                                    <a id="button_st_app_25" href="javascript:;">
+                                                        <i class="icon-docs"></i> Approve </a>
+                                                </li>
+                                                <li>
+                                                    <a id="button_st_rej_25" href="javascript:;">
+                                                        <i class="icon-tag"></i> Reject </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="odd gradeX">
+                                    <td> ABHISHEK GUPTA</td>
+                                    <td> ABHISHEK</td>
+                                    <td>GUPTA</td>
+                                    <td>male</td>
+                                    <td>
+                                        <span id="label_st_26" class="label label-sm label-info"> not trained </span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-xs green dropdown-toggle"
+                                                    type="button" data-toggle="dropdown"
+                                                    aria-expanded="false"> Actions
+                                                <i class="fa fa-angle-down"></i>
+                                            </button>
+                                            <ul class="dropdown-menu pull-left" role="menu">
+                                                <li>
+                                                    <a id="button_st_app_26" href="javascript:;">
+                                                        <i class="icon-docs"></i> Approve </a>
+                                                </li>
+                                                <li>
+                                                    <a id="button_st_rej_26" href="javascript:;">
+                                                        <i class="icon-tag"></i> Reject </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="odd gradeX">
+                                    <td> abhishek rai</td>
+                                    <td> abhishek</td>
+                                    <td>rai</td>
+                                    <td>male</td>
+                                    <td>
+                                        <span id="label_st_27" class="label label-sm label-info"> not trained </span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-xs green dropdown-toggle"
+                                                    type="button" data-toggle="dropdown"
+                                                    aria-expanded="false"> Actions
+                                                <i class="fa fa-angle-down"></i>
+                                            </button>
+                                            <ul class="dropdown-menu pull-left" role="menu">
+                                                <li>
+                                                    <a id="button_st_app_27" href="javascript:;">
+                                                        <i class="icon-docs"></i> Approve </a>
+                                                </li>
+                                                <li>
+                                                    <a id="button_st_rej_27" href="javascript:;">
+                                                        <i class="icon-tag"></i> Reject </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="odd gradeX">
+                                    <td> Abhishek singh</td>
+                                    <td> Abhishek</td>
+                                    <td>singh</td>
+                                    <td>male</td>
+                                    <td>
+                                        <span id="label_st_28" class="label label-sm label-info"> not trained </span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-xs green dropdown-toggle"
+                                                    type="button" data-toggle="dropdown"
+                                                    aria-expanded="false"> Actions
+                                                <i class="fa fa-angle-down"></i>
+                                            </button>
+                                            <ul class="dropdown-menu pull-left" role="menu">
+                                                <li>
+                                                    <a id="button_st_app_28" href="javascript:;">
+                                                        <i class="icon-docs"></i> Approve </a>
+                                                </li>
+                                                <li>
+                                                    <a id="button_st_rej_28" href="javascript:;">
+                                                        <i class="icon-tag"></i> Reject </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="odd gradeX">
+                                    <td> ABHISHEK SINGH</td>
+                                    <td> ABHISHEK</td>
+                                    <td>SINGH</td>
+                                    <td>male</td>
+                                    <td>
+                                        <span id="label_st_29" class="label label-sm label-info"> not trained </span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-xs green dropdown-toggle"
+                                                    type="button" data-toggle="dropdown"
+                                                    aria-expanded="false"> Actions
+                                                <i class="fa fa-angle-down"></i>
+                                            </button>
+                                            <ul class="dropdown-menu pull-left" role="menu">
+                                                <li>
+                                                    <a id="button_st_app_29" href="javascript:;">
+                                                        <i class="icon-docs"></i> Approve </a>
+                                                </li>
+                                                <li>
+                                                    <a id="button_st_rej_29" href="javascript:;">
+                                                        <i class="icon-tag"></i> Reject </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="odd gradeX">
+                                    <td> abhishekh jain</td>
+                                    <td> abhishek</td>
+                                    <td>jain</td>
+                                    <td>male</td>
+                                    <td>
+                                        <span id="label_st_30" class="label label-sm label-info"> not trained </span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-xs green dropdown-toggle"
+                                                    type="button" data-toggle="dropdown"
+                                                    aria-expanded="false"> Actions
+                                                <i class="fa fa-angle-down"></i>
+                                            </button>
+                                            <ul class="dropdown-menu pull-left" role="menu">
+                                                <li>
+                                                    <a id="button_st_app_30" href="javascript:;">
+                                                        <i class="icon-docs"></i> Approve </a>
+                                                </li>
+                                                <li>
+                                                    <a id="button_st_rej_30" href="javascript:;">
+                                                        <i class="icon-tag"></i> Reject </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="odd gradeX">
+                                    <td> ABHISHEKK KHOSALA</td>
+                                    <td> ABHISHEKH</td>
+                                    <td>KHOSALA</td>
+                                    <td>male</td>
+                                    <td>
+                                        <span id="label_st_31" class="label label-sm label-info"> not trained </span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-xs green dropdown-toggle"
+                                                    type="button" data-toggle="dropdown"
+                                                    aria-expanded="false"> Actions
+                                                <i class="fa fa-angle-down"></i>
+                                            </button>
+                                            <ul class="dropdown-menu pull-left" role="menu">
+                                                <li>
+                                                    <a id="button_st_app_31" href="javascript:;">
+                                                        <i class="icon-docs"></i> Approve </a>
+                                                </li>
+                                                <li>
+                                                    <a id="button_st_rej_31" href="javascript:;">
+                                                        <i class="icon-tag"></i> Reject </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="odd gradeX">
+                                    <td> ABIN G</td>
+                                    <td> ABIN</td>
+                                    <td></td>
+                                    <td>male</td>
+                                    <td>
+                                        <span id="label_st_32" class="label label-sm label-info"> not trained </span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-xs green dropdown-toggle"
+                                                    type="button" data-toggle="dropdown"
+                                                    aria-expanded="false"> Actions
+                                                <i class="fa fa-angle-down"></i>
+                                            </button>
+                                            <ul class="dropdown-menu pull-left" role="menu">
+                                                <li>
+                                                    <a id="button_st_app_32" href="javascript:;">
+                                                        <i class="icon-docs"></i> Approve </a>
+                                                </li>
+                                                <li>
+                                                    <a id="button_st_rej_32" href="javascript:;">
+                                                        <i class="icon-tag"></i> Reject </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="odd gradeX">
+                                    <td> Aditi Arora</td>
+                                    <td> Aditi</td>
+                                    <td>Arora</td>
+                                    <td>female</td>
+                                    <td>
+                                        <span id="label_st_33" class="label label-sm label-info"> not trained </span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-xs green dropdown-toggle"
+                                                    type="button" data-toggle="dropdown"
+                                                    aria-expanded="false"> Actions
+                                                <i class="fa fa-angle-down"></i>
+                                            </button>
+                                            <ul class="dropdown-menu pull-left" role="menu">
+                                                <li>
+                                                    <a id="button_st_app_33" href="javascript:;">
+                                                        <i class="icon-docs"></i> Approve </a>
+                                                </li>
+                                                <li>
+                                                    <a id="button_st_rej_33" href="javascript:;">
+                                                        <i class="icon-tag"></i> Reject </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="odd gradeX">
+                                    <td> aditi goswami</td>
+                                    <td> aditi</td>
+                                    <td>goswami</td>
+                                    <td>female</td>
+                                    <td>
+                                        <span id="label_st_34" class="label label-sm label-info"> not trained </span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-xs green dropdown-toggle"
+                                                    type="button" data-toggle="dropdown"
+                                                    aria-expanded="false"> Actions
+                                                <i class="fa fa-angle-down"></i>
+                                            </button>
+                                            <ul class="dropdown-menu pull-left" role="menu">
+                                                <li>
+                                                    <a id="button_st_app_34" href="javascript:;">
+                                                        <i class="icon-docs"></i> Approve </a>
+                                                </li>
+                                                <li>
+                                                    <a id="button_st_rej_34" href="javascript:;">
+                                                        <i class="icon-tag"></i> Reject </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="odd gradeX">
+                                    <td> ADITI BHATTACHARYA</td>
+                                    <td> ADITI</td>
+                                    <td>BHATTACHARYA</td>
+                                    <td>female</td>
+                                    <td>
+                                        <span id="label_st_35" class="label label-sm label-info"> not trained </span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-xs green dropdown-toggle"
+                                                    type="button" data-toggle="dropdown"
+                                                    aria-expanded="false"> Actions
+                                                <i class="fa fa-angle-down"></i>
+                                            </button>
+                                            <ul class="dropdown-menu pull-left" role="menu">
+                                                <li>
+                                                    <a id="button_st_app_35" href="javascript:;">
+                                                        <i class="icon-docs"></i> Approve </a>
+                                                </li>
+                                                <li>
+                                                    <a id="button_st_rej_35" href="javascript:;">
+                                                        <i class="icon-tag"></i> Reject </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="odd gradeX">
+                                    <td> ADITI SHARAD</td>
+                                    <td> ADITI</td>
+                                    <td></td>
+                                    <td>female</td>
+                                    <td>
+                                        <span id="label_st_36" class="label label-sm label-info"> not trained </span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-xs green dropdown-toggle"
+                                                    type="button" data-toggle="dropdown"
+                                                    aria-expanded="false"> Actions
+                                                <i class="fa fa-angle-down"></i>
+                                            </button>
+                                            <ul class="dropdown-menu pull-left" role="menu">
+                                                <li>
+                                                    <a id="button_st_app_36" href="javascript:;">
+                                                        <i class="icon-docs"></i> Approve </a>
+                                                </li>
+                                                <li>
+                                                    <a id="button_st_rej_36" href="javascript:;">
+                                                        <i class="icon-tag"></i> Reject </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="odd gradeX">
+                                    <td> ADITY AGARWAL</td>
+                                    <td> ADITI</td>
+                                    <td>AGARWAL</td>
+                                    <td>female</td>
+                                    <td>
+                                        <span id="label_st_37" class="label label-sm label-info"> not trained </span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-xs green dropdown-toggle"
+                                                    type="button" data-toggle="dropdown"
+                                                    aria-expanded="false"> Actions
+                                                <i class="fa fa-angle-down"></i>
+                                            </button>
+                                            <ul class="dropdown-menu pull-left" role="menu">
+                                                <li>
+                                                    <a id="button_st_app_37" href="javascript:;">
+                                                        <i class="icon-docs"></i> Approve </a>
+                                                </li>
+                                                <li>
+                                                    <a id="button_st_rej_37" href="javascript:;">
+                                                        <i class="icon-tag"></i> Reject </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="odd gradeX">
+                                    <td> Aditya</td>
+                                    <td> Aditya</td>
+                                    <td></td>
+                                    <td>male</td>
+                                    <td>
+                                        <span id="label_st_38" class="label label-sm label-info"> not trained </span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-xs green dropdown-toggle"
+                                                    type="button" data-toggle="dropdown"
+                                                    aria-expanded="false"> Actions
+                                                <i class="fa fa-angle-down"></i>
+                                            </button>
+                                            <ul class="dropdown-menu pull-left" role="menu">
+                                                <li>
+                                                    <a id="button_st_app_38" href="javascript:;">
+                                                        <i class="icon-docs"></i> Approve </a>
+                                                </li>
+                                                <li>
+                                                    <a id="button_st_rej_38" href="javascript:;">
+                                                        <i class="icon-tag"></i> Reject </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="odd gradeX">
+                                    <td> ADITYA AGARWAL</td>
+                                    <td> ADITYA</td>
+                                    <td>AGARWAL</td>
+                                    <td>male</td>
+                                    <td>
+                                        <span id="label_st_39" class="label label-sm label-info"> not trained </span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-xs green dropdown-toggle"
+                                                    type="button" data-toggle="dropdown"
+                                                    aria-expanded="false"> Actions
+                                                <i class="fa fa-angle-down"></i>
+                                            </button>
+                                            <ul class="dropdown-menu pull-left" role="menu">
+                                                <li>
+                                                    <a id="button_st_app_39" href="javascript:;">
+                                                        <i class="icon-docs"></i> Approve </a>
+                                                </li>
+                                                <li>
+                                                    <a id="button_st_rej_39" href="javascript:;">
+                                                        <i class="icon-tag"></i> Reject </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="odd gradeX">
+                                    <td> ADITYA BAMB</td>
+                                    <td> ADITYA</td>
+                                    <td></td>
+                                    <td>male</td>
+                                    <td>
+                                        <span id="label_st_40" class="label label-sm label-info"> not trained </span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-xs green dropdown-toggle"
+                                                    type="button" data-toggle="dropdown"
+                                                    aria-expanded="false"> Actions
+                                                <i class="fa fa-angle-down"></i>
+                                            </button>
+                                            <ul class="dropdown-menu pull-left" role="menu">
+                                                <li>
+                                                    <a id="button_st_app_40" href="javascript:;">
+                                                        <i class="icon-docs"></i> Approve </a>
+                                                </li>
+                                                <li>
+                                                    <a id="button_st_rej_40" href="javascript:;">
+                                                        <i class="icon-tag"></i> Reject </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="odd gradeX">
+                                    <td> AGNES</td>
+                                    <td> AGNES</td>
+                                    <td></td>
+                                    <td>female</td>
+                                    <td>
+                                        <span id="label_st_41" class="label label-sm label-info"> not trained </span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-xs green dropdown-toggle"
+                                                    type="button" data-toggle="dropdown"
+                                                    aria-expanded="false"> Actions
+                                                <i class="fa fa-angle-down"></i>
+                                            </button>
+                                            <ul class="dropdown-menu pull-left" role="menu">
+                                                <li>
+                                                    <a id="button_st_app_41" href="javascript:;">
+                                                        <i class="icon-docs"></i> Approve </a>
+                                                </li>
+                                                <li>
+                                                    <a id="button_st_rej_41" href="javascript:;">
+                                                        <i class="icon-tag"></i> Reject </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="odd gradeX">
+                                    <td> ahmed ebrahim</td>
+                                    <td> ahmed</td>
+                                    <td>ebrahim</td>
+                                    <td>male</td>
+                                    <td>
+                                        <span id="label_st_42" class="label label-sm label-info"> not trained </span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-xs green dropdown-toggle"
+                                                    type="button" data-toggle="dropdown"
+                                                    aria-expanded="false"> Actions
+                                                <i class="fa fa-angle-down"></i>
+                                            </button>
+                                            <ul class="dropdown-menu pull-left" role="menu">
+                                                <li>
+                                                    <a id="button_st_app_42" href="javascript:;">
+                                                        <i class="icon-docs"></i> Approve </a>
+                                                </li>
+                                                <li>
+                                                    <a id="button_st_rej_42" href="javascript:;">
+                                                        <i class="icon-tag"></i> Reject </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="odd gradeX">
+                                    <td> AJ SINGH</td>
+                                    <td></td>
+                                    <td>SINGH</td>
+                                    <td>male</td>
+                                    <td>
+                                        <span id="label_st_43" class="label label-sm label-info"> not trained </span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-xs green dropdown-toggle"
+                                                    type="button" data-toggle="dropdown"
+                                                    aria-expanded="false"> Actions
+                                                <i class="fa fa-angle-down"></i>
+                                            </button>
+                                            <ul class="dropdown-menu pull-left" role="menu">
+                                                <li>
+                                                    <a id="button_st_app_43" href="javascript:;">
+                                                        <i class="icon-docs"></i> Approve </a>
+                                                </li>
+                                                <li>
+                                                    <a id="button_st_rej_43" href="javascript:;">
+                                                        <i class="icon-tag"></i> Reject </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="odd gradeX">
+                                    <td> ajay atri</td>
+                                    <td> ajay</td>
+                                    <td></td>
+                                    <td>male</td>
+                                    <td>
+                                        <span id="label_st_44" class="label label-sm label-info"> not trained </span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-xs green dropdown-toggle"
+                                                    type="button" data-toggle="dropdown"
+                                                    aria-expanded="false"> Actions
+                                                <i class="fa fa-angle-down"></i>
+                                            </button>
+                                            <ul class="dropdown-menu pull-left" role="menu">
+                                                <li>
+                                                    <a id="button_st_app_44" href="javascript:;">
+                                                        <i class="icon-docs"></i> Approve </a>
+                                                </li>
+                                                <li>
+                                                    <a id="button_st_rej_44" href="javascript:;">
+                                                        <i class="icon-tag"></i> Reject </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="odd gradeX">
+                                    <td> AJAY BHARDWAJ</td>
+                                    <td> AJAY</td>
+                                    <td>BHARDWAJ</td>
+                                    <td>male</td>
+                                    <td>
+                                        <span id="label_st_45" class="label label-sm label-info"> not trained </span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-xs green dropdown-toggle"
+                                                    type="button" data-toggle="dropdown"
+                                                    aria-expanded="false"> Actions
+                                                <i class="fa fa-angle-down"></i>
+                                            </button>
+                                            <ul class="dropdown-menu pull-left" role="menu">
+                                                <li>
+                                                    <a id="button_st_app_45" href="javascript:;">
+                                                        <i class="icon-docs"></i> Approve </a>
+                                                </li>
+                                                <li>
+                                                    <a id="button_st_rej_45" href="javascript:;">
+                                                        <i class="icon-tag"></i> Reject </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="odd gradeX">
+                                    <td> AJAY DHILLON</td>
+                                    <td> AJAY</td>
+                                    <td>DHILLON</td>
+                                    <td>male</td>
+                                    <td>
+                                        <span id="label_st_46" class="label label-sm label-info"> not trained </span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-xs green dropdown-toggle"
+                                                    type="button" data-toggle="dropdown"
+                                                    aria-expanded="false"> Actions
+                                                <i class="fa fa-angle-down"></i>
+                                            </button>
+                                            <ul class="dropdown-menu pull-left" role="menu">
+                                                <li>
+                                                    <a id="button_st_app_46" href="javascript:;">
+                                                        <i class="icon-docs"></i> Approve </a>
+                                                </li>
+                                                <li>
+                                                    <a id="button_st_rej_46" href="javascript:;">
+                                                        <i class="icon-tag"></i> Reject </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="odd gradeX">
+                                    <td> ajay sharma</td>
+                                    <td> ajay</td>
+                                    <td>sharma</td>
+                                    <td>male</td>
+                                    <td>
+                                        <span id="label_st_47" class="label label-sm label-info"> not trained </span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-xs green dropdown-toggle"
+                                                    type="button" data-toggle="dropdown"
+                                                    aria-expanded="false"> Actions
+                                                <i class="fa fa-angle-down"></i>
+                                            </button>
+                                            <ul class="dropdown-menu pull-left" role="menu">
+                                                <li>
+                                                    <a id="button_st_app_47" href="javascript:;">
+                                                        <i class="icon-docs"></i> Approve </a>
+                                                </li>
+                                                <li>
+                                                    <a id="button_st_rej_47" href="javascript:;">
+                                                        <i class="icon-tag"></i> Reject </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="odd gradeX">
+                                    <td> Ajay Tomar</td>
+                                    <td> Ajay</td>
+                                    <td>Tomar</td>
+                                    <td>male</td>
+                                    <td>
+                                        <span id="label_st_48" class="label label-sm label-info"> not trained </span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-xs green dropdown-toggle"
+                                                    type="button" data-toggle="dropdown"
+                                                    aria-expanded="false"> Actions
+                                                <i class="fa fa-angle-down"></i>
+                                            </button>
+                                            <ul class="dropdown-menu pull-left" role="menu">
+                                                <li>
+                                                    <a id="button_st_app_48" href="javascript:;">
+                                                        <i class="icon-docs"></i> Approve </a>
+                                                </li>
+                                                <li>
+                                                    <a id="button_st_rej_48" href="javascript:;">
+                                                        <i class="icon-tag"></i> Reject </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="odd gradeX">
+                                    <td> AJAY VIJAN</td>
+                                    <td> AJAY</td>
+                                    <td>VIJAYAN</td>
+                                    <td>male</td>
+                                    <td>
+                                        <span id="label_st_49" class="label label-sm label-info"> not trained </span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-xs green dropdown-toggle"
+                                                    type="button" data-toggle="dropdown"
+                                                    aria-expanded="false"> Actions
+                                                <i class="fa fa-angle-down"></i>
+                                            </button>
+                                            <ul class="dropdown-menu pull-left" role="menu">
+                                                <li>
+                                                    <a id="button_st_app_49" href="javascript:;">
+                                                        <i class="icon-docs"></i> Approve </a>
+                                                </li>
+                                                <li>
+                                                    <a id="button_st_rej_49" href="javascript:;">
+                                                        <i class="icon-tag"></i> Reject </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="odd gradeX">
+                                    <td> AJIT SINGH</td>
+                                    <td> AJITH</td>
+                                    <td>SINGH</td>
+                                    <td>male</td>
+                                    <td>
+                                        <span id="label_st_50" class="label label-sm label-info"> not trained </span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-xs green dropdown-toggle"
+                                                    type="button" data-toggle="dropdown"
+                                                    aria-expanded="false"> Actions
+                                                <i class="fa fa-angle-down"></i>
+                                            </button>
+                                            <ul class="dropdown-menu pull-left" role="menu">
+                                                <li>
+                                                    <a id="button_st_app_50" href="javascript:;">
+                                                        <i class="icon-docs"></i> Approve </a>
+                                                </li>
+                                                <li>
+                                                    <a id="button_st_rej_50" href="javascript:;">
+                                                        <i class="icon-tag"></i> Reject </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="odd gradeX">
+                                    <td> AJITRAJ JAIN</td>
+                                    <td> AJITRAJ</td>
+                                    <td>JAIN</td>
+                                    <td>male</td>
+                                    <td>
+                                        <span id="label_st_51" class="label label-sm label-info"> not trained </span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-xs green dropdown-toggle"
+                                                    type="button" data-toggle="dropdown"
+                                                    aria-expanded="false"> Actions
+                                                <i class="fa fa-angle-down"></i>
+                                            </button>
+                                            <ul class="dropdown-menu pull-left" role="menu">
+                                                <li>
+                                                    <a id="button_st_app_51" href="javascript:;">
+                                                        <i class="icon-docs"></i> Approve </a>
+                                                </li>
+                                                <li>
+                                                    <a id="button_st_rej_51" href="javascript:;">
+                                                        <i class="icon-tag"></i> Reject </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="odd gradeX">
+                                    <td> AJOY SUBBA</td>
+                                    <td> AJOY</td>
+                                    <td></td>
+                                    <td>male</td>
+                                    <td>
+                                        <span id="label_st_52" class="label label-sm label-info"> not trained </span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-xs green dropdown-toggle"
+                                                    type="button" data-toggle="dropdown"
+                                                    aria-expanded="false"> Actions
+                                                <i class="fa fa-angle-down"></i>
+                                            </button>
+                                            <ul class="dropdown-menu pull-left" role="menu">
+                                                <li>
+                                                    <a id="button_st_app_52" href="javascript:;">
+                                                        <i class="icon-docs"></i> Approve </a>
+                                                </li>
+                                                <li>
+                                                    <a id="button_st_rej_52" href="javascript:;">
+                                                        <i class="icon-tag"></i> Reject </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="odd gradeX">
+                                    <td> Akanksha Khare</td>
+                                    <td> Akanksha</td>
+                                    <td>Khare</td>
+                                    <td>male</td>
+                                    <td>
+                                        <span id="label_st_53" class="label label-sm label-info"> not trained </span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-xs green dropdown-toggle"
+                                                    type="button" data-toggle="dropdown"
+                                                    aria-expanded="false"> Actions
+                                                <i class="fa fa-angle-down"></i>
+                                            </button>
+                                            <ul class="dropdown-menu pull-left" role="menu">
+                                                <li>
+                                                    <a id="button_st_app_53" href="javascript:;">
+                                                        <i class="icon-docs"></i> Approve </a>
+                                                </li>
+                                                <li>
+                                                    <a id="button_st_rej_53" href="javascript:;">
+                                                        <i class="icon-tag"></i> Reject </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="odd gradeX">
+                                    <td> AKASH GUPTA</td>
+                                    <td> AKASH</td>
+                                    <td>GUPTA</td>
+                                    <td>male</td>
+                                    <td>
+                                        <span id="label_st_54" class="label label-sm label-info"> not trained </span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-xs green dropdown-toggle"
+                                                    type="button" data-toggle="dropdown"
+                                                    aria-expanded="false"> Actions
+                                                <i class="fa fa-angle-down"></i>
+                                            </button>
+                                            <ul class="dropdown-menu pull-left" role="menu">
+                                                <li>
+                                                    <a id="button_st_app_54" href="javascript:;">
+                                                        <i class="icon-docs"></i> Approve </a>
+                                                </li>
+                                                <li>
+                                                    <a id="button_st_rej_54" href="javascript:;">
+                                                        <i class="icon-tag"></i> Reject </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="odd gradeX">
+                                    <td> AKASH TYAGI</td>
+                                    <td> AKASH</td>
+                                    <td>TYAGI</td>
+                                    <td>male</td>
+                                    <td>
+                                        <span id="label_st_55" class="label label-sm label-info"> not trained </span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-xs green dropdown-toggle"
+                                                    type="button" data-toggle="dropdown"
+                                                    aria-expanded="false"> Actions
+                                                <i class="fa fa-angle-down"></i>
+                                            </button>
+                                            <ul class="dropdown-menu pull-left" role="menu">
+                                                <li>
+                                                    <a id="button_st_app_55" href="javascript:;">
+                                                        <i class="icon-docs"></i> Approve </a>
+                                                </li>
+                                                <li>
+                                                    <a id="button_st_rej_55" href="javascript:;">
+                                                        <i class="icon-tag"></i> Reject </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="odd gradeX">
+                                    <td> AKASHY SHARMA</td>
+                                    <td> AKSHY</td>
+                                    <td>SHARMA</td>
+                                    <td>male</td>
+                                    <td>
+                                        <span id="label_st_56" class="label label-sm label-info"> not trained </span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-xs green dropdown-toggle"
+                                                    type="button" data-toggle="dropdown"
+                                                    aria-expanded="false"> Actions
+                                                <i class="fa fa-angle-down"></i>
+                                            </button>
+                                            <ul class="dropdown-menu pull-left" role="menu">
+                                                <li>
+                                                    <a id="button_st_app_56" href="javascript:;">
+                                                        <i class="icon-docs"></i> Approve </a>
+                                                </li>
+                                                <li>
+                                                    <a id="button_st_rej_56" href="javascript:;">
+                                                        <i class="icon-tag"></i> Reject </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="odd gradeX">
+                                    <td> akhilesh goel</td>
+                                    <td> akhilesh</td>
+                                    <td>goel</td>
+                                    <td>male</td>
+                                    <td>
+                                        <span id="label_st_57" class="label label-sm label-info"> not trained </span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-xs green dropdown-toggle"
+                                                    type="button" data-toggle="dropdown"
+                                                    aria-expanded="false"> Actions
+                                                <i class="fa fa-angle-down"></i>
+                                            </button>
+                                            <ul class="dropdown-menu pull-left" role="menu">
+                                                <li>
+                                                    <a id="button_st_app_57" href="javascript:;">
+                                                        <i class="icon-docs"></i> Approve </a>
+                                                </li>
+                                                <li>
+                                                    <a id="button_st_rej_57" href="javascript:;">
+                                                        <i class="icon-tag"></i> Reject </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="odd gradeX">
+                                    <td> AKRITI KASHYAP</td>
+                                    <td> AKRITI</td>
+                                    <td>KASHYAP</td>
+                                    <td>female</td>
+                                    <td>
+                                        <span id="label_st_58" class="label label-sm label-info"> not trained </span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-xs green dropdown-toggle"
+                                                    type="button" data-toggle="dropdown"
+                                                    aria-expanded="false"> Actions
+                                                <i class="fa fa-angle-down"></i>
+                                            </button>
+                                            <ul class="dropdown-menu pull-left" role="menu">
+                                                <li>
+                                                    <a id="button_st_app_58" href="javascript:;">
+                                                        <i class="icon-docs"></i> Approve </a>
+                                                </li>
+                                                <li>
+                                                    <a id="button_st_rej_58" href="javascript:;">
+                                                        <i class="icon-tag"></i> Reject </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="odd gradeX">
+                                    <td> AKSHATHA</td>
+                                    <td> AKSHANTHA</td>
+                                    <td></td>
+                                    <td>female</td>
+                                    <td>
+                                        <span id="label_st_59" class="label label-sm label-info"> not trained </span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-xs green dropdown-toggle"
+                                                    type="button" data-toggle="dropdown"
+                                                    aria-expanded="false"> Actions
+                                                <i class="fa fa-angle-down"></i>
+                                            </button>
+                                            <ul class="dropdown-menu pull-left" role="menu">
+                                                <li>
+                                                    <a id="button_st_app_59" href="javascript:;">
+                                                        <i class="icon-docs"></i> Approve </a>
+                                                </li>
+                                                <li>
+                                                    <a id="button_st_rej_59" href="javascript:;">
+                                                        <i class="icon-tag"></i> Reject </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="odd gradeX">
+                                    <td> AKSHAY</td>
+                                    <td> AKSHAY</td>
+                                    <td></td>
+                                    <td>male</td>
+                                    <td>
+                                        <span id="label_st_60" class="label label-sm label-info"> not trained </span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-xs green dropdown-toggle"
+                                                    type="button" data-toggle="dropdown"
+                                                    aria-expanded="false"> Actions
+                                                <i class="fa fa-angle-down"></i>
+                                            </button>
+                                            <ul class="dropdown-menu pull-left" role="menu">
+                                                <li>
+                                                    <a id="button_st_app_60" href="javascript:;">
+                                                        <i class="icon-docs"></i> Approve </a>
+                                                </li>
+                                                <li>
+                                                    <a id="button_st_rej_60" href="javascript:;">
+                                                        <i class="icon-tag"></i> Reject </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="odd gradeX">
+                                    <td> AKSHAYA NA</td>
+                                    <td> AKSHAYA</td>
+                                    <td></td>
+                                    <td>male</td>
+                                    <td>
+                                        <span id="label_st_61" class="label label-sm label-info"> not trained </span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-xs green dropdown-toggle"
+                                                    type="button" data-toggle="dropdown"
+                                                    aria-expanded="false"> Actions
+                                                <i class="fa fa-angle-down"></i>
+                                            </button>
+                                            <ul class="dropdown-menu pull-left" role="menu">
+                                                <li>
+                                                    <a id="button_st_app_61" href="javascript:;">
+                                                        <i class="icon-docs"></i> Approve </a>
+                                                </li>
+                                                <li>
+                                                    <a id="button_st_rej_61" href="javascript:;">
+                                                        <i class="icon-tag"></i> Reject </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="odd gradeX">
+                                    <td> AKSHIK SINGH</td>
+                                    <td> AKSHIK</td>
+                                    <td>SINGH</td>
+                                    <td>male</td>
+                                    <td>
+                                        <span id="label_st_62" class="label label-sm label-info"> not trained </span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-xs green dropdown-toggle"
+                                                    type="button" data-toggle="dropdown"
+                                                    aria-expanded="false"> Actions
+                                                <i class="fa fa-angle-down"></i>
+                                            </button>
+                                            <ul class="dropdown-menu pull-left" role="menu">
+                                                <li>
+                                                    <a id="button_st_app_62" href="javascript:;">
+                                                        <i class="icon-docs"></i> Approve </a>
+                                                </li>
+                                                <li>
+                                                    <a id="button_st_rej_62" href="javascript:;">
+                                                        <i class="icon-tag"></i> Reject </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="odd gradeX">
+                                    <td> ALANA ALILE</td>
+                                    <td> ALANA</td>
+                                    <td></td>
+                                    <td>male</td>
+                                    <td>
+                                        <span id="label_st_63" class="label label-sm label-info"> not trained </span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-xs green dropdown-toggle"
+                                                    type="button" data-toggle="dropdown"
+                                                    aria-expanded="false"> Actions
+                                                <i class="fa fa-angle-down"></i>
+                                            </button>
+                                            <ul class="dropdown-menu pull-left" role="menu">
+                                                <li>
+                                                    <a id="button_st_app_63" href="javascript:;">
+                                                        <i class="icon-docs"></i> Approve </a>
+                                                </li>
+                                                <li>
+                                                    <a id="button_st_rej_63" href="javascript:;">
+                                                        <i class="icon-tag"></i> Reject </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="odd gradeX">
+                                    <td> ALEKHYA N</td>
+                                    <td> ALEKHYA</td>
+                                    <td></td>
+                                    <td>female</td>
+                                    <td>
+                                        <span id="label_st_64" class="label label-sm label-info"> not trained </span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-xs green dropdown-toggle"
+                                                    type="button" data-toggle="dropdown"
+                                                    aria-expanded="false"> Actions
+                                                <i class="fa fa-angle-down"></i>
+                                            </button>
+                                            <ul class="dropdown-menu pull-left" role="menu">
+                                                <li>
+                                                    <a id="button_st_app_64" href="javascript:;">
+                                                        <i class="icon-docs"></i> Approve </a>
+                                                </li>
+                                                <li>
+                                                    <a id="button_st_rej_64" href="javascript:;">
+                                                        <i class="icon-tag"></i> Reject </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="odd gradeX">
+                                    <td> ALIKHYA L</td>
+                                    <td> ALEKHYA</td>
+                                    <td></td>
+                                    <td>female</td>
+                                    <td>
+                                        <span id="label_st_65" class="label label-sm label-info"> not trained </span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-xs green dropdown-toggle"
+                                                    type="button" data-toggle="dropdown"
+                                                    aria-expanded="false"> Actions
+                                                <i class="fa fa-angle-down"></i>
+                                            </button>
+                                            <ul class="dropdown-menu pull-left" role="menu">
+                                                <li>
+                                                    <a id="button_st_app_65" href="javascript:;">
+                                                        <i class="icon-docs"></i> Approve </a>
+                                                </li>
+                                                <li>
+                                                    <a id="button_st_rej_65" href="javascript:;">
+                                                        <i class="icon-tag"></i> Reject </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="odd gradeX">
+                                    <td> alka</td>
+                                    <td> alka</td>
+                                    <td></td>
+                                    <td>male</td>
+                                    <td>
+                                        <span id="label_st_66" class="label label-sm label-info"> not trained </span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-xs green dropdown-toggle"
+                                                    type="button" data-toggle="dropdown"
+                                                    aria-expanded="false"> Actions
+                                                <i class="fa fa-angle-down"></i>
+                                            </button>
+                                            <ul class="dropdown-menu pull-left" role="menu">
+                                                <li>
+                                                    <a id="button_st_app_66" href="javascript:;">
+                                                        <i class="icon-docs"></i> Approve </a>
+                                                </li>
+                                                <li>
+                                                    <a id="button_st_rej_66" href="javascript:;">
+                                                        <i class="icon-tag"></i> Reject </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="odd gradeX">
+                                    <td> alka kataria</td>
+                                    <td> alka</td>
+                                    <td>kataria</td>
+                                    <td>male</td>
+                                    <td>
+                                        <span id="label_st_67" class="label label-sm label-info"> not trained </span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-xs green dropdown-toggle"
+                                                    type="button" data-toggle="dropdown"
+                                                    aria-expanded="false"> Actions
+                                                <i class="fa fa-angle-down"></i>
+                                            </button>
+                                            <ul class="dropdown-menu pull-left" role="menu">
+                                                <li>
+                                                    <a id="button_st_app_67" href="javascript:;">
+                                                        <i class="icon-docs"></i> Approve </a>
+                                                </li>
+                                                <li>
+                                                    <a id="button_st_rej_67" href="javascript:;">
+                                                        <i class="icon-tag"></i> Reject </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="odd gradeX">
+                                    <td> ALKA NA</td>
+                                    <td> ALKA</td>
+                                    <td></td>
+                                    <td>male</td>
+                                    <td>
+                                        <span id="label_st_68" class="label label-sm label-info"> not trained </span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-xs green dropdown-toggle"
+                                                    type="button" data-toggle="dropdown"
+                                                    aria-expanded="false"> Actions
+                                                <i class="fa fa-angle-down"></i>
+                                            </button>
+                                            <ul class="dropdown-menu pull-left" role="menu">
+                                                <li>
+                                                    <a id="button_st_app_68" href="javascript:;">
+                                                        <i class="icon-docs"></i> Approve </a>
+                                                </li>
+                                                <li>
+                                                    <a id="button_st_rej_68" href="javascript:;">
+                                                        <i class="icon-tag"></i> Reject </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="odd gradeX">
+                                    <td> ALLAN MONTEIRO</td>
+                                    <td> ALLAN</td>
+                                    <td></td>
+                                    <td>male</td>
+                                    <td>
+                                        <span id="label_st_69" class="label label-sm label-info"> not trained </span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-xs green dropdown-toggle"
+                                                    type="button" data-toggle="dropdown"
+                                                    aria-expanded="false"> Actions
+                                                <i class="fa fa-angle-down"></i>
+                                            </button>
+                                            <ul class="dropdown-menu pull-left" role="menu">
+                                                <li>
+                                                    <a id="button_st_app_69" href="javascript:;">
+                                                        <i class="icon-docs"></i> Approve </a>
+                                                </li>
+                                                <li>
+                                                    <a id="button_st_rej_69" href="javascript:;">
+                                                        <i class="icon-tag"></i> Reject </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="odd gradeX">
+                                    <td> ALOK PRAKASH</td>
+                                    <td> ALOK</td>
+                                    <td>PRAKASH</td>
+                                    <td>male</td>
+                                    <td>
+                                        <span id="label_st_70" class="label label-sm label-info"> not trained </span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-xs green dropdown-toggle"
+                                                    type="button" data-toggle="dropdown"
+                                                    aria-expanded="false"> Actions
+                                                <i class="fa fa-angle-down"></i>
+                                            </button>
+                                            <ul class="dropdown-menu pull-left" role="menu">
+                                                <li>
+                                                    <a id="button_st_app_70" href="javascript:;">
+                                                        <i class="icon-docs"></i> Approve </a>
+                                                </li>
+                                                <li>
+                                                    <a id="button_st_rej_70" href="javascript:;">
+                                                        <i class="icon-tag"></i> Reject </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="odd gradeX">
+                                    <td> amal ms</td>
+                                    <td> amala</td>
+                                    <td></td>
+                                    <td>female</td>
+                                    <td>
+                                        <span id="label_st_71" class="label label-sm label-info"> not trained </span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-xs green dropdown-toggle"
+                                                    type="button" data-toggle="dropdown"
+                                                    aria-expanded="false"> Actions
+                                                <i class="fa fa-angle-down"></i>
+                                            </button>
+                                            <ul class="dropdown-menu pull-left" role="menu">
+                                                <li>
+                                                    <a id="button_st_app_71" href="javascript:;">
+                                                        <i class="icon-docs"></i> Approve </a>
+                                                </li>
+                                                <li>
+                                                    <a id="button_st_rej_71" href="javascript:;">
+                                                        <i class="icon-tag"></i> Reject </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="odd gradeX">
+                                    <td> AMAN DEEP</td>
+                                    <td> AMAN</td>
+                                    <td>DEEP</td>
+                                    <td>male</td>
+                                    <td>
+                                        <span id="label_st_72" class="label label-sm label-info"> not trained </span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-xs green dropdown-toggle"
+                                                    type="button" data-toggle="dropdown"
+                                                    aria-expanded="false"> Actions
+                                                <i class="fa fa-angle-down"></i>
+                                            </button>
+                                            <ul class="dropdown-menu pull-left" role="menu">
+                                                <li>
+                                                    <a id="button_st_app_72" href="javascript:;">
+                                                        <i class="icon-docs"></i> Approve </a>
+                                                </li>
+                                                <li>
+                                                    <a id="button_st_rej_72" href="javascript:;">
+                                                        <i class="icon-tag"></i> Reject </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="odd gradeX">
+                                    <td> Aman gill</td>
+                                    <td> Aman</td>
+                                    <td>gill</td>
+                                    <td>male</td>
+                                    <td>
+                                        <span id="label_st_73" class="label label-sm label-info"> not trained </span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-xs green dropdown-toggle"
+                                                    type="button" data-toggle="dropdown"
+                                                    aria-expanded="false"> Actions
+                                                <i class="fa fa-angle-down"></i>
+                                            </button>
+                                            <ul class="dropdown-menu pull-left" role="menu">
+                                                <li>
+                                                    <a id="button_st_app_73" href="javascript:;">
+                                                        <i class="icon-docs"></i> Approve </a>
+                                                </li>
+                                                <li>
+                                                    <a id="button_st_rej_73" href="javascript:;">
+                                                        <i class="icon-tag"></i> Reject </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="odd gradeX">
+                                    <td> aman sriwstav</td>
+                                    <td> aman</td>
+                                    <td>sriwastav</td>
+                                    <td>male</td>
+                                    <td>
+                                        <span id="label_st_74" class="label label-sm label-info"> not trained </span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-xs green dropdown-toggle"
+                                                    type="button" data-toggle="dropdown"
+                                                    aria-expanded="false"> Actions
+                                                <i class="fa fa-angle-down"></i>
+                                            </button>
+                                            <ul class="dropdown-menu pull-left" role="menu">
+                                                <li>
+                                                    <a id="button_st_app_74" href="javascript:;">
+                                                        <i class="icon-docs"></i> Approve </a>
+                                                </li>
+                                                <li>
+                                                    <a id="button_st_rej_74" href="javascript:;">
+                                                        <i class="icon-tag"></i> Reject </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="odd gradeX">
+                                    <td> amandeep kaur</td>
+                                    <td> amandeep</td>
+                                    <td>kaur</td>
+                                    <td>male</td>
+                                    <td>
+                                        <span id="label_st_75" class="label label-sm label-info"> not trained </span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-xs green dropdown-toggle"
+                                                    type="button" data-toggle="dropdown"
+                                                    aria-expanded="false"> Actions
+                                                <i class="fa fa-angle-down"></i>
+                                            </button>
+                                            <ul class="dropdown-menu pull-left" role="menu">
+                                                <li>
+                                                    <a id="button_st_app_75" href="javascript:;">
+                                                        <i class="icon-docs"></i> Approve </a>
+                                                </li>
+                                                <li>
+                                                    <a id="button_st_rej_75" href="javascript:;">
+                                                        <i class="icon-tag"></i> Reject </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="odd gradeX">
+                                    <td> AMARESH NA</td>
+                                    <td> AMRISH</td>
+                                    <td></td>
+                                    <td>male</td>
+                                    <td>
+                                        <span id="label_st_76" class="label label-sm label-info"> not trained </span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-xs green dropdown-toggle"
+                                                    type="button" data-toggle="dropdown"
+                                                    aria-expanded="false"> Actions
+                                                <i class="fa fa-angle-down"></i>
+                                            </button>
+                                            <ul class="dropdown-menu pull-left" role="menu">
+                                                <li>
+                                                    <a id="button_st_app_76" href="javascript:;">
+                                                        <i class="icon-docs"></i> Approve </a>
+                                                </li>
+                                                <li>
+                                                    <a id="button_st_rej_76" href="javascript:;">
+                                                        <i class="icon-tag"></i> Reject </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="odd gradeX">
+                                    <td> AMARJEET KAUR KATEWAL</td>
+                                    <td> AMARJEET</td>
+                                    <td>KAUR</td>
+                                    <td>female</td>
+                                    <td>
+                                        <span id="label_st_77" class="label label-sm label-info"> not trained </span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-xs green dropdown-toggle"
+                                                    type="button" data-toggle="dropdown"
+                                                    aria-expanded="false"> Actions
+                                                <i class="fa fa-angle-down"></i>
+                                            </button>
+                                            <ul class="dropdown-menu pull-left" role="menu">
+                                                <li>
+                                                    <a id="button_st_app_77" href="javascript:;">
+                                                        <i class="icon-docs"></i> Approve </a>
+                                                </li>
+                                                <li>
+                                                    <a id="button_st_rej_77" href="javascript:;">
+                                                        <i class="icon-tag"></i> Reject </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="odd gradeX">
+                                    <td> AMBIKA NAGNATH</td>
+                                    <td> AMBIKA</td>
+                                    <td>NAGNATH</td>
+                                    <td>female</td>
+                                    <td>
+                                        <span id="label_st_78" class="label label-sm label-info"> not trained </span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-xs green dropdown-toggle"
+                                                    type="button" data-toggle="dropdown"
+                                                    aria-expanded="false"> Actions
+                                                <i class="fa fa-angle-down"></i>
+                                            </button>
+                                            <ul class="dropdown-menu pull-left" role="menu">
+                                                <li>
+                                                    <a id="button_st_app_78" href="javascript:;">
+                                                        <i class="icon-docs"></i> Approve </a>
+                                                </li>
+                                                <li>
+                                                    <a id="button_st_rej_78" href="javascript:;">
+                                                        <i class="icon-tag"></i> Reject </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="odd gradeX">
+                                    <td> AMBIKA SURESH</td>
+                                    <td> AMBIKA</td>
+                                    <td>SURESH</td>
+                                    <td>female</td>
+                                    <td>
+                                        <span id="label_st_79" class="label label-sm label-info"> not trained </span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-xs green dropdown-toggle"
+                                                    type="button" data-toggle="dropdown"
+                                                    aria-expanded="false"> Actions
+                                                <i class="fa fa-angle-down"></i>
+                                            </button>
+                                            <ul class="dropdown-menu pull-left" role="menu">
+                                                <li>
+                                                    <a id="button_st_app_79" href="javascript:;">
+                                                        <i class="icon-docs"></i> Approve </a>
+                                                </li>
+                                                <li>
+                                                    <a id="button_st_rej_79" href="javascript:;">
+                                                        <i class="icon-tag"></i> Reject </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="odd gradeX">
+                                    <td> amit agrawal</td>
+                                    <td> amit</td>
+                                    <td>agrawal</td>
+                                    <td>male</td>
+                                    <td>
+                                        <span id="label_st_80" class="label label-sm label-info"> not trained </span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-xs green dropdown-toggle"
+                                                    type="button" data-toggle="dropdown"
+                                                    aria-expanded="false"> Actions
+                                                <i class="fa fa-angle-down"></i>
+                                            </button>
+                                            <ul class="dropdown-menu pull-left" role="menu">
+                                                <li>
+                                                    <a id="button_st_app_80" href="javascript:;">
+                                                        <i class="icon-docs"></i> Approve </a>
+                                                </li>
+                                                <li>
+                                                    <a id="button_st_rej_80" href="javascript:;">
+                                                        <i class="icon-tag"></i> Reject </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="odd gradeX">
+                                    <td> AMIT BHANSALI</td>
+                                    <td> AMIT</td>
+                                    <td>BHANSALI</td>
+                                    <td>male</td>
+                                    <td>
+                                        <span id="label_st_81" class="label label-sm label-info"> not trained </span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-xs green dropdown-toggle"
+                                                    type="button" data-toggle="dropdown"
+                                                    aria-expanded="false"> Actions
+                                                <i class="fa fa-angle-down"></i>
+                                            </button>
+                                            <ul class="dropdown-menu pull-left" role="menu">
+                                                <li>
+                                                    <a id="button_st_app_81" href="javascript:;">
+                                                        <i class="icon-docs"></i> Approve </a>
+                                                </li>
+                                                <li>
+                                                    <a id="button_st_rej_81" href="javascript:;">
+                                                        <i class="icon-tag"></i> Reject </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="odd gradeX">
+                                    <td> AMIT ISHRANI</td>
+                                    <td> AMIT</td>
+                                    <td>ISHRANI</td>
+                                    <td>male</td>
+                                    <td>
+                                        <span id="label_st_82" class="label label-sm label-info"> not trained </span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-xs green dropdown-toggle"
+                                                    type="button" data-toggle="dropdown"
+                                                    aria-expanded="false"> Actions
+                                                <i class="fa fa-angle-down"></i>
+                                            </button>
+                                            <ul class="dropdown-menu pull-left" role="menu">
+                                                <li>
+                                                    <a id="button_st_app_82" href="javascript:;">
+                                                        <i class="icon-docs"></i> Approve </a>
+                                                </li>
+                                                <li>
+                                                    <a id="button_st_rej_82" href="javascript:;">
+                                                        <i class="icon-tag"></i> Reject </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="odd gradeX">
+                                    <td> amit kumar</td>
+                                    <td> amit</td>
+                                    <td>kumar</td>
+                                    <td>male</td>
+                                    <td>
+                                        <span id="label_st_83" class="label label-sm label-info"> not trained </span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-xs green dropdown-toggle"
+                                                    type="button" data-toggle="dropdown"
+                                                    aria-expanded="false"> Actions
+                                                <i class="fa fa-angle-down"></i>
+                                            </button>
+                                            <ul class="dropdown-menu pull-left" role="menu">
+                                                <li>
+                                                    <a id="button_st_app_83" href="javascript:;">
+                                                        <i class="icon-docs"></i> Approve </a>
+                                                </li>
+                                                <li>
+                                                    <a id="button_st_rej_83" href="javascript:;">
+                                                        <i class="icon-tag"></i> Reject </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="odd gradeX">
+                                    <td> amit na</td>
+                                    <td> amit</td>
+                                    <td></td>
+                                    <td>male</td>
+                                    <td>
+                                        <span id="label_st_84" class="label label-sm label-info"> not trained </span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-xs green dropdown-toggle"
+                                                    type="button" data-toggle="dropdown"
+                                                    aria-expanded="false"> Actions
+                                                <i class="fa fa-angle-down"></i>
+                                            </button>
+                                            <ul class="dropdown-menu pull-left" role="menu">
+                                                <li>
+                                                    <a id="button_st_app_84" href="javascript:;">
+                                                        <i class="icon-docs"></i> Approve </a>
+                                                </li>
+                                                <li>
+                                                    <a id="button_st_rej_84" href="javascript:;">
+                                                        <i class="icon-tag"></i> Reject </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="odd gradeX">
+                                    <td> amit sani</td>
+                                    <td> amit</td>
+                                    <td></td>
+                                    <td>male</td>
+                                    <td>
+                                        <span id="label_st_85" class="label label-sm label-info"> not trained </span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-xs green dropdown-toggle"
+                                                    type="button" data-toggle="dropdown"
+                                                    aria-expanded="false"> Actions
+                                                <i class="fa fa-angle-down"></i>
+                                            </button>
+                                            <ul class="dropdown-menu pull-left" role="menu">
+                                                <li>
+                                                    <a id="button_st_app_85" href="javascript:;">
+                                                        <i class="icon-docs"></i> Approve </a>
+                                                </li>
+                                                <li>
+                                                    <a id="button_st_rej_85" href="javascript:;">
+                                                        <i class="icon-tag"></i> Reject </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="odd gradeX">
+                                    <td> AMIT YADAV</td>
+                                    <td> AMIT</td>
+                                    <td>YADAV</td>
+                                    <td>male</td>
+                                    <td>
+                                        <span id="label_st_86" class="label label-sm label-info"> not trained </span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-xs green dropdown-toggle"
+                                                    type="button" data-toggle="dropdown"
+                                                    aria-expanded="false"> Actions
+                                                <i class="fa fa-angle-down"></i>
+                                            </button>
+                                            <ul class="dropdown-menu pull-left" role="menu">
+                                                <li>
+                                                    <a id="button_st_app_86" href="javascript:;">
+                                                        <i class="icon-docs"></i> Approve </a>
+                                                </li>
+                                                <li>
+                                                    <a id="button_st_rej_86" href="javascript:;">
+                                                        <i class="icon-tag"></i> Reject </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="odd gradeX">
+                                    <td> AMITA G</td>
+                                    <td> AMRITA</td>
+                                    <td></td>
+                                    <td>female</td>
+                                    <td>
+                                        <span id="label_st_87" class="label label-sm label-info"> not trained </span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-xs green dropdown-toggle"
+                                                    type="button" data-toggle="dropdown"
+                                                    aria-expanded="false"> Actions
+                                                <i class="fa fa-angle-down"></i>
+                                            </button>
+                                            <ul class="dropdown-menu pull-left" role="menu">
+                                                <li>
+                                                    <a id="button_st_app_87" href="javascript:;">
+                                                        <i class="icon-docs"></i> Approve </a>
+                                                </li>
+                                                <li>
+                                                    <a id="button_st_rej_87" href="javascript:;">
+                                                        <i class="icon-tag"></i> Reject </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="odd gradeX">
+                                    <td> amreet na</td>
+                                    <td> amreet</td>
+                                    <td></td>
+                                    <td>male</td>
+                                    <td>
+                                        <span id="label_st_88" class="label label-sm label-info"> not trained </span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-xs green dropdown-toggle"
+                                                    type="button" data-toggle="dropdown"
+                                                    aria-expanded="false"> Actions
+                                                <i class="fa fa-angle-down"></i>
+                                            </button>
+                                            <ul class="dropdown-menu pull-left" role="menu">
+                                                <li>
+                                                    <a id="button_st_app_88" href="javascript:;">
+                                                        <i class="icon-docs"></i> Approve </a>
+                                                </li>
+                                                <li>
+                                                    <a id="button_st_rej_88" href="javascript:;">
+                                                        <i class="icon-tag"></i> Reject </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="odd gradeX">
+                                    <td> AMRITA</td>
+                                    <td> AMRITA</td>
+                                    <td></td>
+                                    <td>female</td>
+                                    <td>
+                                        <span id="label_st_89" class="label label-sm label-info"> not trained </span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-xs green dropdown-toggle"
+                                                    type="button" data-toggle="dropdown"
+                                                    aria-expanded="false"> Actions
+                                                <i class="fa fa-angle-down"></i>
+                                            </button>
+                                            <ul class="dropdown-menu pull-left" role="menu">
+                                                <li>
+                                                    <a id="button_st_app_89" href="javascript:;">
+                                                        <i class="icon-docs"></i> Approve </a>
+                                                </li>
+                                                <li>
+                                                    <a id="button_st_rej_89" href="javascript:;">
+                                                        <i class="icon-tag"></i> Reject </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="odd gradeX">
+                                    <td> AMRITA BISWAS</td>
+                                    <td> AMRITA</td>
+                                    <td>BISWAS</td>
+                                    <td>female</td>
+                                    <td>
+                                        <span id="label_st_90" class="label label-sm label-info"> not trained </span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-xs green dropdown-toggle"
+                                                    type="button" data-toggle="dropdown"
+                                                    aria-expanded="false"> Actions
+                                                <i class="fa fa-angle-down"></i>
+                                            </button>
+                                            <ul class="dropdown-menu pull-left" role="menu">
+                                                <li>
+                                                    <a id="button_st_app_90" href="javascript:;">
+                                                        <i class="icon-docs"></i> Approve </a>
+                                                </li>
+                                                <li>
+                                                    <a id="button_st_rej_90" href="javascript:;">
+                                                        <i class="icon-tag"></i> Reject </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="odd gradeX">
+                                    <td> AMRITA CHAUHAN</td>
+                                    <td> AMRITA</td>
+                                    <td>CHAUHAN</td>
+                                    <td>female</td>
+                                    <td>
+                                        <span id="label_st_91" class="label label-sm label-info"> not trained </span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-xs green dropdown-toggle"
+                                                    type="button" data-toggle="dropdown"
+                                                    aria-expanded="false"> Actions
+                                                <i class="fa fa-angle-down"></i>
+                                            </button>
+                                            <ul class="dropdown-menu pull-left" role="menu">
+                                                <li>
+                                                    <a id="button_st_app_91" href="javascript:;">
+                                                        <i class="icon-docs"></i> Approve </a>
+                                                </li>
+                                                <li>
+                                                    <a id="button_st_rej_91" href="javascript:;">
+                                                        <i class="icon-tag"></i> Reject </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="odd gradeX">
+                                    <td> AMRITA SDUDEJA</td>
+                                    <td> AMRITA</td>
+                                    <td></td>
+                                    <td>female</td>
+                                    <td>
+                                        <span id="label_st_92" class="label label-sm label-info"> not trained </span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-xs green dropdown-toggle"
+                                                    type="button" data-toggle="dropdown"
+                                                    aria-expanded="false"> Actions
+                                                <i class="fa fa-angle-down"></i>
+                                            </button>
+                                            <ul class="dropdown-menu pull-left" role="menu">
+                                                <li>
+                                                    <a id="button_st_app_92" href="javascript:;">
+                                                        <i class="icon-docs"></i> Approve </a>
+                                                </li>
+                                                <li>
+                                                    <a id="button_st_rej_92" href="javascript:;">
+                                                        <i class="icon-tag"></i> Reject </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="odd gradeX">
+                                    <td> AMRITA SRIVASTAVA</td>
+                                    <td> AMRITA</td>
+                                    <td>SRIVASTAVA</td>
+                                    <td>female</td>
+                                    <td>
+                                        <span id="label_st_93" class="label label-sm label-info"> not trained </span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-xs green dropdown-toggle"
+                                                    type="button" data-toggle="dropdown"
+                                                    aria-expanded="false"> Actions
+                                                <i class="fa fa-angle-down"></i>
+                                            </button>
+                                            <ul class="dropdown-menu pull-left" role="menu">
+                                                <li>
+                                                    <a id="button_st_app_93" href="javascript:;">
+                                                        <i class="icon-docs"></i> Approve </a>
+                                                </li>
+                                                <li>
+                                                    <a id="button_st_rej_93" href="javascript:;">
+                                                        <i class="icon-tag"></i> Reject </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="odd gradeX">
+                                    <td> AMRITA VIRDEE</td>
+                                    <td> AMRITA</td>
+                                    <td></td>
+                                    <td>female</td>
+                                    <td>
+                                        <span id="label_st_94" class="label label-sm label-info"> not trained </span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-xs green dropdown-toggle"
+                                                    type="button" data-toggle="dropdown"
+                                                    aria-expanded="false"> Actions
+                                                <i class="fa fa-angle-down"></i>
+                                            </button>
+                                            <ul class="dropdown-menu pull-left" role="menu">
+                                                <li>
+                                                    <a id="button_st_app_94" href="javascript:;">
+                                                        <i class="icon-docs"></i> Approve </a>
+                                                </li>
+                                                <li>
+                                                    <a id="button_st_rej_94" href="javascript:;">
+                                                        <i class="icon-tag"></i> Reject </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="odd gradeX">
+                                    <td> amritaansu lal</td>
+                                    <td> amritaansu</td>
+                                    <td>lal</td>
+                                    <td>male</td>
+                                    <td>
+                                        <span id="label_st_95" class="label label-sm label-info"> not trained </span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-xs green dropdown-toggle"
+                                                    type="button" data-toggle="dropdown"
+                                                    aria-expanded="false"> Actions
+                                                <i class="fa fa-angle-down"></i>
+                                            </button>
+                                            <ul class="dropdown-menu pull-left" role="menu">
+                                                <li>
+                                                    <a id="button_st_app_95" href="javascript:;">
+                                                        <i class="icon-docs"></i> Approve </a>
+                                                </li>
+                                                <li>
+                                                    <a id="button_st_rej_95" href="javascript:;">
+                                                        <i class="icon-tag"></i> Reject </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="odd gradeX">
+                                    <td> AMRUTH B</td>
+                                    <td> AMRUTH</td>
+                                    <td></td>
+                                    <td>male</td>
+                                    <td>
+                                        <span id="label_st_96" class="label label-sm label-info"> not trained </span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-xs green dropdown-toggle"
+                                                    type="button" data-toggle="dropdown"
+                                                    aria-expanded="false"> Actions
+                                                <i class="fa fa-angle-down"></i>
+                                            </button>
+                                            <ul class="dropdown-menu pull-left" role="menu">
+                                                <li>
+                                                    <a id="button_st_app_96" href="javascript:;">
+                                                        <i class="icon-docs"></i> Approve </a>
+                                                </li>
+                                                <li>
+                                                    <a id="button_st_rej_96" href="javascript:;">
+                                                        <i class="icon-tag"></i> Reject </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="odd gradeX">
+                                    <td> AMYA VASANT</td>
+                                    <td> RAMYA</td>
+                                    <td>VASANT</td>
+                                    <td>female</td>
+                                    <td>
+                                        <span id="label_st_97" class="label label-sm label-info"> not trained </span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-xs green dropdown-toggle"
+                                                    type="button" data-toggle="dropdown"
+                                                    aria-expanded="false"> Actions
+                                                <i class="fa fa-angle-down"></i>
+                                            </button>
+                                            <ul class="dropdown-menu pull-left" role="menu">
+                                                <li>
+                                                    <a id="button_st_app_97" href="javascript:;">
+                                                        <i class="icon-docs"></i> Approve </a>
+                                                </li>
+                                                <li>
+                                                    <a id="button_st_rej_97" href="javascript:;">
+                                                        <i class="icon-tag"></i> Reject </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="odd gradeX">
+                                    <td> anadita choursia</td>
+                                    <td> anadita</td>
+                                    <td>choursia</td>
+                                    <td>female</td>
+                                    <td>
+                                        <span id="label_st_98" class="label label-sm label-info"> not trained </span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-xs green dropdown-toggle"
+                                                    type="button" data-toggle="dropdown"
+                                                    aria-expanded="false"> Actions
+                                                <i class="fa fa-angle-down"></i>
+                                            </button>
+                                            <ul class="dropdown-menu pull-left" role="menu">
+                                                <li>
+                                                    <a id="button_st_app_98" href="javascript:;">
+                                                        <i class="icon-docs"></i> Approve </a>
+                                                </li>
+                                                <li>
+                                                    <a id="button_st_rej_98" href="javascript:;">
+                                                        <i class="icon-tag"></i> Reject </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="odd gradeX">
+                                    <td> anagha wani</td>
+                                    <td> anagha</td>
+                                    <td>wani</td>
+                                    <td>female</td>
+                                    <td>
+                                        <span id="label_st_99" class="label label-sm label-info"> not trained </span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-xs green dropdown-toggle"
+                                                    type="button" data-toggle="dropdown"
+                                                    aria-expanded="false"> Actions
+                                                <i class="fa fa-angle-down"></i>
+                                            </button>
+                                            <ul class="dropdown-menu pull-left" role="menu">
+                                                <li>
+                                                    <a id="button_st_app_99" href="javascript:;">
+                                                        <i class="icon-docs"></i> Approve </a>
+                                                </li>
+                                                <li>
+                                                    <a id="button_st_rej_99" href="javascript:;">
+                                                        <i class="icon-tag"></i> Reject </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <!-- END EXAMPLE TABLE PORTLET-->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- /.page-container -->
+
+<div class="page-footer">
+    <div class="page-footer-inner"> 2018 &copy; Powered By
+        <a target="_blank" href="https://prayog.io/"><img class="poweredby-logo"
+                                                           src="../static/assets/pages/img/logo-saturam.png"
+                                                           alt="Saturam"></a>
+        <div class="scroll-to-top">
+            <i class="icon-arrow-up"></i>
+        </div>
+    </div>
+</div>
+<!-- /.page-footer -->
+
+<!--[if lt IE 9]>
+<script src="../static/assets/global/plugins/respond.min.js"></script>
+<script src="../static/assets/global/plugins/excanvas.min.js"></script>
+<script src="../static/assets/global/plugins/ie8.fix.min.js"></script>
+<![endif]-->
+
+<!-- BEGIN: Core plugins -->
+<script src="../static/assets/global/plugins/jquery.min.js" type="text/javascript"></script>
+<script src="../static/assets/global/plugins/bootstrap/js/bootstrap.min.js"
+        type="text/javascript"></script>
+<script src="../static/assets/global/plugins/js.cookie.min.js" type="text/javascript"></script>
+<script src="../static/assets/global/plugins/jquery-slimscroll/jquery.slimscroll.min.js"
+        type="text/javascript"></script>
+<script src="../static/assets/global/plugins/jquery.blockui.min.js" type="text/javascript"></script>
+<script src="../static/assets/global/plugins/bootstrap-switch/js/bootstrap-switch.min.js"
+        type="text/javascript"></script>
+<!-- END: Core plugins -->
+
+<script src="../static/assets/pages/scripts/datatable.js"></script>
+<script src="../static/assets/pages/scripts/datatable.min.js"></script>
+<script src="https://cdn.datatables.net/1.10.15/js/jquery.dataTables.min.js"></script>
+<script src="../static/assets/global/plugins/datatable/bootstrap/datatables.bootstrap.js"></script>
+
+<!-- BEGIN: Theme global scripts -->
+<script src="../static/assets/global/scripts/app.min.js" type="text/javascript"></script>
+<!-- END: Theme global scripts -->
+
+
+<script src="../static/assets/pages/scripts/jquery-inline-popup.js"></script>
+
+<!-- BEGIN: Page level scripts -->
+<!-- <script src="../static/assets/pages/scripts/charts-highcharts.min.js" type="text/javascript"></script> -->
+<!-- END: Page level scripts -->
+
+<!-- BEGIN: Theme layout scripts -->
+<script src="../static/assets/layouts/scripts/layout.min.js" type="text/javascript"></script>
+<script src="../static/assets/layouts/scripts/demo.min.js" type="text/javascript"></script>
+<!-- End: Theme layout scripts -->
+
+<!-- BEGIN: Custom scripts -->
+<script src="../static/js/notificationView.js"></script>
+<script src="../static/js/sidebar_highlighter.js" type="text/javascript"></script>
+<!-- End: Custom scripts -->
+
+<script>
+    jQuery(document).ready(function () {
+        let sPageURL = decodeURIComponent(window.location.search.substring(1));
+        let app_id_key = sPageURL.split('&')[1];
+        let p_id_key = sPageURL.split('&')[0];
+        let p_id = p_id_key.split('=')[1];
+        let app_id = app_id_key.split('=')[1];
+        let str1 = "../static/assets/pages/img/icons/";
+        $.getJSON(window.location.protocol + '//'  + window.location.host + "/pipeline_details?client_id=1&pipeline_id=" + p_id, function (json) {
+            const received_data = json.data;
+            $('#icon').attr("src", str1.concat(app_id, ".svg"));
+            $('.monitor-thumb-subtitle').html(received_data[0]["pipeline_name"]);
+            $('#page_heading').html(received_data[0]["pipeline_name"]);
+            $('#tot_int').html(received_data[0]["total_integrations"]);
+        });
+    });
+</script>
+<script>
+    jQuery(document).ready(function () {
+        let table = $('#sample_1');
+
+        table.dataTable({
+            "language": {
+                "aria": {
+                    "sortAscending": ": activate to sort column ascending",
+                    "sortDescending": ": activate to sort column descending"
+                },
+                "emptyTable": "No data available in table",
+                "info": "Showing _START_ to _END_ of _TOTAL_ records",
+                "infoEmpty": "No records found",
+                "infoFiltered": "(filtered1 from _MAX_ total records)",
+                "lengthMenu": "Show _MENU_",
+                "search": "Search:",
+                "zeroRecords": "No matching records found",
+                "paginate": {
+                    "previous": "Prev",
+                    "next": "Next",
+                    "last": "Last",
+                    "first": "First"
+                }
+            },
+            "bStateSave": true, // save datatable state(pagination, sort, etc) in cookie.
+
+            "lengthMenu": [
+                [5, 15, 20, -1],
+                [5, 15, 20, "All"] // change per page values here
+            ],
+            "pageLength": 5,
+            "pagingType": "bootstrap_full_number",
+            "columnDefs": [
+                {  // set default column settings
+                    'orderable': false,
+                    'targets': [0]
+                },
+                {
+                    "searchable": false,
+                    "targets": [0]
+                },
+                {
+                    "className": "dt-right",
+                    //"targets": [2]
+                }
+            ],
+            "order": [
+                [1, "asc"]
+            ] // set first column as a default sort by asc
+        });
+
+        table.find('.group-checkable').change(function () {
+            let set = jQuery(this).attr("data-set");
+            let checked = jQuery(this).is(":checked");
+            jQuery(set).each(function () {
+                if (checked) {
+                    $(this).prop("checked", true);
+                    $(this).parents('tr').addClass("active");
+                }
+                else {
+                    $(this).prop("checked", false);
+                    $(this).parents('tr').removeClass("active");
+                }
+            });
+        });
+
+        table.on('change', 'tbody tr .checkboxes', function () {
+            $(this).parents('tr').toggleClass("active");
+        });
+
+        /* Click function for all the 100 pair buttons */
+        for (let index = 1; index <= 99; index++) {
+            let label_id = "#label_st" + index;
+            $("#button_st_app_" + index).click(function () {
+                App.blockUI({
+                    boxed: true,
+                    textOnly: true
+                });
+
+                window.setTimeout(function () {
+                    App.unblockUI();
+                }, 2000);
+
+                $(label_id).removeClass('label-info');
+                $(label_id).addClass('label-success');
+                $(label_id).text("added to dictionary");
+            });
+
+            $("#button_st_rej_" + index).click(function () {
+                App.blockUI({
+                    boxed: true,
+                    textOnly: true
+                });
+
+                window.setTimeout(function () {
+                    App.unblockUI();
+                }, 2000);
+
+                $(label_id).removeClass('label-info');
+                $(label_id).addClass('label-danger');
+                $(label_id).text("rejected");
+            });
+        }
+
+    });
+</script>
+</body>
+
+</html>

@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<!--[if IE 8]>
+<html lang="en" class="ie8 no-js"> <![endif]-->
+<!--[if IE 9]>
+<html lang="en" class="ie9 no-js"> <![endif]-->
+<!--[if !IE]><!-->
+<html lang="en">
+<!--<![endif]-->
+<!-- BEGIN HEAD -->
+
+<head>
+    <meta charset="utf-8"/>
+    <title>A3-Framework</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta content="width=device-width, initial-scale=1" name="viewport"/>
+    <meta content="A3-Framework" name="description"/>
+    <meta content="" name="author"/>
+
+    <!-- BEGIN: Global mandatory styles -->
+    <link href="http://fonts.googleapis.com/css?family=Open+Sans:400,300,600,700&subset=all"
+          rel="stylesheet" type="text/css"/>
+    <link href="../static/assets/global/plugins/font-awesome/css/font-awesome.min.css"
+          rel="stylesheet" type="text/css"/>
+    <link href="../static/assets/global/plugins/simple-line-icons/simple-line-icons.min.css"
+          rel="stylesheet" type="text/css"/>
+    <link href="../static/assets/global/plugins/bootstrap/css/bootstrap.min.css" rel="stylesheet"
+          type="text/css"/>
+    <link href="../static/assets/global/plugins/bootstrap-switch/css/bootstrap-switch.min.css"
+          rel="stylesheet" type="text/css"/>
+    <!-- END: Global mandatory styles -->
+
+    <!-- BEGIN: Theme global styles -->
+    <link href="../static/assets/global/css/components-rounded.min.css" rel="stylesheet"
+          id="style_components" type="text/css"/>
+    <link href="../static/assets/global/css/plugins.min.css" rel="stylesheet" type="text/css"/>
+    <link href="../static/google-icons/google-material-icons.css" rel="stylesheet" type="text/css">
+    <!-- <link href="../static/google-icons/google-material-symbols.css" rel="stylesheet" type="text/css"> -->
+    <link href="../static/google-icons/google-material-symbols-rounded.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lucide-static@0.518.0/font/lucide.css" />
+    <!-- END: Theme global styles -->
+
+    <!-- BEGIN: Theme layout styles -->
+    <link href="../static/assets/layouts/css/layout.min.css" rel="stylesheet" type="text/css"/>
+    <link href="../static/assets/layouts/css/themes/blue.min.css" rel="stylesheet" type="text/css"
+          id="style_color"/>
+    <link href="../static/assets/layouts/css/custom.min.css" rel="stylesheet" type="text/css"/>
+    <!-- END: Theme layout styles -->
+
+    <!-- BEGIN: Page level styles -->
+    <link href="../static/assets/pages/css/piperr-style.css" rel="stylesheet" type="text/css"/>
+    <!-- END: Page level styles -->
+
+    <link rel="stylesheet" href="http://cdn.datatables.net/1.10.15/css/jquery.dataTables.min.css">
+    <link rel="stylesheet" type="text/css" href="../static/css/graph.css"/>
+    <link rel="stylesheet" type="text/css" href="../static/css/dagre.css"/>
+
+
+    <link rel="shortcut icon" href="../static/assets/pages/img/favicon/favicon.ico" />
+    <style>
+        #popup {
+            display: none;
+            position: fixed;
+            top: 30%;
+            left: 50%;
+            z-index: 9999
+        }
+
+        .modal .close {
+            position: absolute;
+            right: 12px;
+            top: 12px;
+            width: 32px;
+            height: 32px;
+            opacity: 0.3;
+        }
+
+        .modal .close:hover {
+            opacity: 1;
+        }
+
+        .modal .close:before,
+        .modal .close:after {
+            position: absolute;
+            left: 15px;
+            content: ' ';
+            height: 24px;
+            width: 2px;
+            background-color: #333;
+        }
+
+        .modal .close:before {
+            transform: rotate(45deg);
+        }
+
+        .modal .close:after {
+            transform: rotate(-45deg);
+        }
+
+
+        .hll {
+            background-color: #ffffcc
+        }
+
+        .c {
+            color: #408080;
+            font-style: italic
+        }
+
+        /* Comment */
+        .err {
+            border: 1px solid #FF0000
+        }
+
+        /* Error */
+        .k {
+            color: #008000;
+            font-weight: bold
+        }
+
+        /* Keyword */
+        .o {
+            color: #666666
+        }
+
+        /* Operator */
+        .cm {
+            color: #408080;
+            font-style: italic
+        }
+
+        /* Comment.Multiline */
+        .cp {
+            color: #BC7A00
+        }
+
+        /* Comment.Preproc */
+        .c1 {
+            color: #408080;
+            font-style: italic
+        }
+
+        /* Comment.Single */
+        .cs {
+            color: #408080;
+            font-style: italic
+        }
+
+        /* Comment.Special */
+        .gd {
+            color: #A00000
+        }
+
+        /* Generic.Deleted */
+        .ge {
+            font-style: italic
+        }
+
+        /* Generic.Emph */
+        .gr {
+            color: #FF0000
+        }
+
+        /* Generic.Error */
+        .gh {
+            color: #000080;
+            font-weight: bold
+        }
+
+        /* Generic.Heading */
+        .gi {
+            color: #00A000
+        }
+
+        /* Generic.Inserted */
+        .go {
+            color: #888888
+        }
+
+        /* Generic.Output */
+        .gp {
+            color: #000080;
+            font-weight: bold
+        }
+
+        /* Generic.Prompt */
+        .gs {
+            font-weight: bold
+        }
+
+        /* Generic.Strong */
+        .gu {
+            color: #800080;
+            font-weight: bold
+        }
+
+        /* Generic.Subheading */
+        .gt {
+            color: #0044DD
+        }
+
+        /* Generic.Traceback */
+        .kc {
+            color: #008000;
+            font-weight: bold
+        }
+
+        /* Keyword.Constant */
+        .kd {
+            color: #008000;
+            font-weight: bold
+        }
+
+        /* Keyword.Declaration */
+        .kn {
+            color: #008000;
+            font-weight: bold
+        }
+
+        /* Keyword.Namespace */
+        .kp {
+            color: #008000
+        }
+
+        /* Keyword.Pseudo */
+        .kr {
+            color: #008000;
+            font-weight: bold
+        }
+
+        /* Keyword.Reserved */
+        .kt {
+            color: #B00040
+        }
+
+        /* Keyword.Type */
+        .m {
+            color: #666666
+        }
+
+        /* Literal.Number */
+        .s {
+            color: #BA2121
+        }
+
+        /* Literal.String */
+        .na {
+            color: #7D9029
+        }
+
+        /* Name.Attribute */
+        .nb {
+            color: #008000
+        }
+
+        /* Name.Builtin */
+        .nc {
+            color: #0000FF;
+            font-weight: bold
+        }
+
+        /* Name.Class */
+        .no {
+            color: #880000
+        }
+
+        /* Name.Constant */
+        .nd {
+            color: #AA22FF
+        }
+
+        /* Name.Decorator */
+        .ni {
+            color: #999999;
+            font-weight: bold
+        }
+
+        /* Name.Entity */
+        .ne {
+            color: #D2413A;
+            font-weight: bold
+        }
+
+        /* Name.Exception */
+        .nf {
+            color: #0000FF
+        }
+
+        /* Name.Function */
+        .nl {
+            color: #A0A000
+        }
+
+        /* Name.Label */
+        .nn {
+            color: #0000FF;
+            font-weight: bold
+        }
+
+        /* Name.Namespace */
+        .nt {
+            color: #008000;
+            font-weight: bold
+        }
+
+        /* Name.Tag */
+        .nv {
+            color: #19177C
+        }
+
+        /* Name.Variable */
+        .ow {
+            color: #AA22FF;
+            font-weight: bold
+        }
+
+        /* Operator.Word */
+        .w {
+            color: #bbbbbb
+        }
+
+        /* Text.Whitespace */
+        .mb {
+            color: #666666
+        }
+
+        /* Literal.Number.Bin */
+        .mf {
+            color: #666666
+        }
+
+        /* Literal.Number.Float */
+        .mh {
+            color: #666666
+        }
+
+        /* Literal.Number.Hex */
+        .mi {
+            color: #666666
+        }
+
+        /* Literal.Number.Integer */
+        .mo {
+            color: #666666
+        }
+
+        /* Literal.Number.Oct */
+        .sb {
+            color: #BA2121
+        }
+
+        /* Literal.String.Backtick */
+        .sc {
+            color: #BA2121
+        }
+
+        /* Literal.String.Char */
+        .sd {
+            color: #BA2121;
+            font-style: italic
+        }
+
+        /* Literal.String.Doc */
+        .s2 {
+            color: #BA2121
+        }
+
+        /* Literal.String.Double */
+        .s1 {
+            color: #BA2121
+        }
+
+        /* Literal.String.Single */
+    </style>
+</head>
+
+<body class="page-header-fixed page-sidebar-closed-hide-logo page-container-bg-solid page-sidebar-fixed">
+{% include 'pageheader.html' %}
+<div class="clearfix"></div>
+<div class="page-container">
+    {% include 'pagesidebar.html' %}
+    <div class="page-content-wrapper">
+        <div class="page-content">
+            <div class="alert alert-success" style="display:none;"></div>
+            <div class="alert alert-danger" style="display:none;"></div>
+            <div class="page-bar">
+                <ul class="page-breadcrumb">
+                    <li>
+                        <i class="fa fa-briefcase"></i>
+                        <span>Workflow</span>
+                        <i class="fa fa-angle-right"></i>
+                    </li>
+                    <li>
+                        <span id="page_heading"></span>
+                    </li>
+                </ul>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="portlet light monitor-portlet">
+                        <div class="portlet-title">
+                            <div class="monitor-thumb-heading">
+                                <div class="row">
+                                    <div class="col-md-6 col-sm-6">
+                                        <i class="monitor-thumb-icon bg-green ml-0">
+                                            <img id="icon" alt="Data Integration Pipeline">
+                                        </i>
+                                        <div class="monitor-thumb-headbody">
+                                            <h4 class="monitor-thumb-subtitle"></h4>
+                                            <span class="monitor-thumb-headbody-stat bg-font-grey-steel"
+                                                  id="tot_int"></span>
+                                            <span class="monitor-thumb-headbody-stat bg-font-grey-steel"></span><br>
+
+                                            <a class="btn btn-sm btn-link btn-reconfig"
+                                               id="a_reconfigure">
+                                                <img src="../static/assets/pages/img/icon_reconfigure.png"
+                                                     alt=""> Re-Configure
+                                            </a><span>&nbsp;&nbsp;</span>
+
+                                            <a class="btn btn-sm btn-link btn-reconfig"
+                                               id="a_delete" onclick="delete_workflow()">
+                                                <img src="../static/assets/pages/img/icon_reconfigure.png"
+                                                     alt=""> Delete
+                                            </a><span>&nbsp;&nbsp;</span>
+                                            <a class="btn btn-sm btn-link btn-reconfig"
+                                               id="a_reports" style="display:none;">
+                                                <img src="../static/assets/pages/img/icon_reconfigure.png"
+                                                     alt=""> View Reports
+                                            </a><span>&nbsp;&nbsp;</span>
+
+                                            <a class="btn btn-sm btn-link btn-reconfig"
+                                               id="a_lineage" style="display:none;">
+                                                <img src="../static/assets/pages/img/icon_reconfigure.png"
+                                                     alt=""> View Lineage
+                                            </a><span>&nbsp;&nbsp;</span>
+
+                                            <a class="btn btn-sm btn-link btn-reconfig"
+                                               id="pricing_reports" style="display:none;">
+                                                <img src="../static/assets/pages/img/icon_reconfigure.png"
+                                                     alt=""> View Reports
+                                            </a><span>&nbsp;&nbsp;</span>
+                                            <a class="btn btn-sm btn-link btn-reconfig"
+                                               id="pricing_flow" style="display:none;">
+                                                <img src="../static/assets/pages/img/icon_reconfigure.png"
+                                                     alt=""> View Workflow
+                                            </a><span>&nbsp;&nbsp;</span>
+                                            <a class="btn btn-sm btn-link btn-reconfig"
+                                               id="train_data" style="display:none;">
+                                                <img src="../static/assets/pages/img/icon_reconfigure.png"
+                                                     alt=""> Train Data
+                                            </a><span>&nbsp;&nbsp;</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="root_container" class="portlet-body">
+
+                            <div name="graph_container" class="row" style="display:none">
+
+                                <div class="col-md-12">
+                                    <div class="portlet light portlet-fit ">
+                                        <div class="portlet-title pl-0">
+                                            <div class="caption">
+                                                <i class=" icon-layers font-green"></i>
+                                                <span id="graph_title"
+                                                      class="caption-subject font-green bold uppercase">Data OPS</span>
+                                            </div>
+                                        </div>
+                                        <div class="portlet-body">
+                                            <div id="svg_container">
+                                                <svg width=100% height="200">
+                                                    <g name="graph_parent" id='dig_dummy'
+                                                       style="transform: translate(30%, 15%);"/>
+                                                    <filter id="blur-effect-1">
+                                                        <feGaussianBlur stdDeviation="3"/>
+                                                    </filter>
+                                                </svg>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12" style="display: none">
+                    <div class="portlet light portlet-fit ">
+                        <div class="portlet-title">
+                            <div class="caption">
+                                <i class="fa fa-bell-o font-red"></i>
+                                <span class="caption-subject font-red bold uppercase">Notifications</span>
+                            </div>
+                        </div>
+                        <div class="portlet-body">
+
+                            <div class="row">
+                                <div class="inlinePopup-container notifications-section"
+                                     id="notifications">
+                                </div>
+                                {% include 'pipelineView.html' %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal fade" id="dag_code_pop_up" tabindex="-1" role="dialog"
+                     aria-labelledby="myModalLabel" aria-hidden="true">
+                    <div class="modal-dialog modal-lg">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <button type="button" class="close" data-dismiss="modal"
+                                        aria-hidden="true">&times;
+                                </button>
+                                <h4 class="modal-title" id="dag_name"></h4>
+                            </div>
+                            <div class="modal-body">
+                                <div class="table-responsive" id="dag_code"></div>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-default" data-dismiss="modal">
+                                    Close
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+<!-- <div id="dag_code_pop_up">-->
+<!-- <p id="dag_code"></p>-->
+<!-- </div>-->
+
+
+<!--</div>-->
+<!--</div>-->
+<!--</div>-->
+<!-- /.page-container -->
+
+
+<!-- /.page-footer -->
+
+<!--[if lt IE 9]>
+<script src="../static/assets/global/plugins/respond.min.js"></script>
+<script src="../static/assets/global/plugins/excanvas.min.js"></script>
+<script src="../static/assets/global/plugins/ie8.fix.min.js"></script>
+<![endif]-->
+
+<!-- BEGIN: Core plugins -->
+<script src="../static/assets/global/plugins/jquery.min.js" type="text/javascript"></script>
+<script src="../static/assets/global/plugins/bootstrap/js/bootstrap.min.js"
+        type="text/javascript"></script>
+<script src="../static/assets/global/plugins/js.cookie.min.js" type="text/javascript"></script>
+<script src="../static/assets/global/plugins/jquery-slimscroll/jquery.slimscroll.min.js"
+        type="text/javascript"></script>
+<script src="../static/assets/global/plugins/jquery.blockui.min.js" type="text/javascript"></script>
+<script src="../static/assets/global/plugins/bootstrap-switch/js/bootstrap-switch.min.js"
+        type="text/javascript"></script>
+<!-- END: Core plugins -->
+
+<!-- BEGIN: Page level plugins -->
+<script src="../static/assets/global/plugins/counterup/jquery.waypoints.min.js"
+        type="text/javascript"></script>
+<script src="../static/assets/global/plugins/counterup/jquery.counterup.min.js"
+        type="text/javascript"></script>
+<script src="../static/assets/global/plugins/highcharts/js/highcharts.js"
+        type="text/javascript"></script>
+<script src="../static/assets/global/plugins/highcharts/js/highcharts-3d.js"
+        type="text/javascript"></script>
+<script src="../static/assets/global/plugins/highcharts/js/highcharts-more.js"
+        type="text/javascript"></script>
+<!-- END: page level plugins -->
+
+<!-- BEGIN: Theme global scripts -->
+<script src="../static/assets/global/scripts/app.min.js" type="text/javascript"></script>
+<!-- END: Theme global scripts -->
+
+<script src="http://delete_pipelinecdn.datatables.net/1.10.15/js/jquery.dataTables.min.js"></script>
+
+<script src="../static/assets/pages/scripts/jquery-inline-popup.js"></script>
+
+<!-- BEGIN: Page level scripts -->
+<!-- <script src="../static/assets/pages/scripts/charts-highcharts.min.js" type="text/javascript"></script> -->
+<!-- END: Page level scripts -->
+
+<!-- BEGIN: Theme layout scripts -->
+<script src="../static/assets/layouts/scripts/layout.min.js" type="text/javascript"></script>
+<script src="../static/assets/layouts/scripts/demo.min.js" type="text/javascript"></script>
+<!-- End: Theme layout scripts -->
+<script src="../static/js/notificationView.js"></script>
+<script src="../static/js/d3_v3.min.js"></script>
+<script src="../static/js/dagre-d3.js"></script>
+
+<!-- BEGIN: Custom scripts -->
+<script src="../static/js/saturamMonitorWorkflow_loader.js"></script>
+<script src="../static/js/sidebar_highlighter.js" type="text/javascript"></script>
+<!-- End: Custom scripts -->
+
+</body>
+
+</html>
